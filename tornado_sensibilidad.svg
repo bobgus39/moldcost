@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="455"
+     viewBox="0 0 780 455" font-family="Arial, Helvetica, sans-serif">
+
+  <!-- ── Fondo ─────────────────────────────────────────────── -->
+  <rect width="780" height="455" fill="#f8fafc"/>
+
+  <!-- ── Título ─────────────────────────────────────────────── -->
+  <text x="390" y="20" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">
+    FIGURA 5.1 — Análisis de sensibilidad de C_molde (diagrama de tornado)
+  </text>
+  <text x="390" y="36" text-anchor="middle" font-size="9.5" fill="#64748b">
+    Variación de cada parámetro ±20 % respecto al nominal · Caso CS-3 · C_molde,nom = 15 701 €
+  </text>
+
+  <!-- ── Área del gráfico: x=165..765, escala ±12 %, 25 px/% ── -->
+  <!-- Centro en x=465, rango x=[165,765] -->
+
+  <!-- ── Líneas de cuadrícula verticales ─────────────────────── -->
+  <!-- −10 %: x=465−250=215 -->
+  <line x1="215" y1="55" x2="215" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <!-- −5 %: x=465−125=340 -->
+  <line x1="340" y1="55" x2="340" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <!-- 0 %: x=465 (línea de referencia, más visible) -->
+  <line x1="465" y1="55" x2="465" y2="345" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- +5 %: x=590 -->
+  <line x1="590" y1="55" x2="590" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+  <!-- +10 %: x=715 -->
+  <line x1="715" y1="55" x2="715" y2="345" stroke="#e2e8f0" stroke-width="0.8"/>
+
+  <!-- ═══════════════════ BARRAS (orden de mayor a menor |S|) ═══════════════════ -->
+
+  <!-- Fila 0: Complejidad geom.  neg=−9.47%  pos=+9.67% -->
+  <!-- neg_x = 465 − 9.47×25 = 228.3   neg_w = 236.8 -->
+  <!-- pos_x = 465              pos_w = 9.67×25 = 241.8 -->
+  <rect x="228" y="62" width="237" height="22" rx="2" fill="#3b82f6"/>
+  <rect x="465" y="62" width="242" height="22" rx="2" fill="#f97316"/>
+  <text x="222" y="77" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−9,5 %</text>
+  <text x="711" y="77" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+9,7 %</text>
+
+  <!-- Fila 1: T. taladrado CNC  neg=−4.02%  pos=+4.02% -->
+  <!-- neg_x = 465 − 100.5 = 364.5   neg_w = 100.5  pos_w = 100.5 -->
+  <rect x="365" y="92" width="100" height="22" rx="2" fill="#3b82f6"/>
+  <rect x="465" y="92" width="101" height="22" rx="2" fill="#f97316"/>
+  <text x="360" y="107" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−4,0 %</text>
+  <text x="571" y="107" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+4,0 %</text>
+
+  <!-- Fila 2: T. diseño CAD/CAM  neg=−3.96%  pos=+3.96% -->
+  <!-- neg_x = 465 − 99 = 366   neg_w = 99  pos_w = 99 -->
+  <rect x="366" y="122" width="99" height="22" rx="2" fill="#3b82f6"/>
+  <rect x="465" y="122" width="99" height="22" rx="2" fill="#f97316"/>
+  <text x="361" y="137" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−4,0 %</text>
+  <text x="569" y="137" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+4,0 %</text>
+
+  <!-- Fila 3: T. fresado CNC  neg=−3.81%  pos=+3.81% -->
+  <!-- neg_x = 465 − 95.25 = 369.75   neg_w = 95.25  pos_w = 95.25 -->
+  <rect x="370" y="152" width="95" height="22" rx="2" fill="#3b82f6"/>
+  <rect x="465" y="152" width="95" height="22" rx="2" fill="#f97316"/>
+  <text x="365" y="167" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−3,8 %</text>
+  <text x="565" y="167" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+3,8 %</text>
+
+  <!-- Fila 4: T. pulido manual  neg=−3.66%  pos=+3.66% -->
+  <!-- neg_x = 465 − 91.5 = 373.5   neg_w = 91.5  pos_w = 91.5 -->
+  <rect x="374" y="182" width="91" height="22" rx="2" fill="#3b82f6"/>
+  <rect x="465" y="182" width="92" height="22" rx="2" fill="#f97316"/>
+  <text x="369" y="197" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−3,7 %</text>
+  <text x="562" y="197" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+3,7 %</text>
+
+  <!-- Fila 5: Overhead prod.  neg=−3.33%  pos=+3.33% -->
+  <!-- neg_x = 465 − 83.25 = 381.75   neg_w = 83.25  pos_w = 83.25 -->
+  <rect x="382" y="212" width="83" height="22" rx="2" fill="#3b82f6"/>
+  <rect x="465" y="212" width="83" height="22" rx="2" fill="#f97316"/>
+  <text x="377" y="227" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−3,3 %</text>
+  <text x="553" y="227" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+3,3 %</text>
+
+  <!-- Fila 6: Margen comercial  neg=−2.61%  pos=+2.61% -->
+  <!-- neg_x = 465 − 65.25 = 399.75   neg_w = 65.25  pos_w = 65.25 -->
+  <rect x="400" y="242" width="65" height="22" rx="2" fill="#3b82f6"/>
+  <rect x="465" y="242" width="65" height="22" rx="2" fill="#f97316"/>
+  <text x="395" y="257" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−2,6 %</text>
+  <text x="535" y="257" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+2,6 %</text>
+
+  <!-- Separador visual entre parámetros de alto y bajo impacto -->
+  <line x1="165" y1="272" x2="765" y2="272" stroke="#cbd5e0" stroke-width="0.6" stroke-dasharray="3,4"/>
+
+  <!-- Fila 7: T. pruebas inyec.  neg=−0.94%  pos=+0.96% -->
+  <!-- neg_x = 465 − 23.5 = 441.5   neg_w = 23.5  pos_w = 24 -->
+  <rect x="442" y="277" width="23" height="22" rx="2" fill="#93c5fd"/>
+  <rect x="465" y="277" width="24" height="22" rx="2" fill="#fdba74"/>
+  <text x="437" y="292" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−0,9 %</text>
+  <text x="494" y="292" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+1,0 %</text>
+
+  <!-- Fila 8: T. EDM penetrac.  neg=−0.86%  pos=+0.86% -->
+  <!-- neg_x = 465 − 21.5 = 443.5   neg_w = 21.5  pos_w = 21.5 -->
+  <rect x="444" y="307" width="21" height="22" rx="2" fill="#93c5fd"/>
+  <rect x="465" y="307" width="22" height="22" rx="2" fill="#fdba74"/>
+  <text x="439" y="322" text-anchor="end"   fill="#1e40af" font-size="8" font-style="italic">−0,9 %</text>
+  <text x="492" y="322" text-anchor="start" fill="#c2410c" font-size="8" font-style="italic">+0,9 %</text>
+
+  <!-- ═══════════════════ ETIQUETAS IZQUIERDA ═══════════════════ -->
+  <!-- Etiquetas de parámetros, centradas verticalmente con cada barra -->
+  <text x="160" y="76"  text-anchor="end" fill="#1e293b" font-size="9.5" font-weight="bold">Complejidad geom.</text>
+  <text x="160" y="106" text-anchor="end" fill="#334155" font-size="9.5">T. taladrado CNC</text>
+  <text x="160" y="136" text-anchor="end" fill="#334155" font-size="9.5">T. diseño CAD/CAM</text>
+  <text x="160" y="166" text-anchor="end" fill="#334155" font-size="9.5">T. fresado CNC</text>
+  <text x="160" y="196" text-anchor="end" fill="#334155" font-size="9.5">T. pulido manual</text>
+  <text x="160" y="226" text-anchor="end" fill="#334155" font-size="9.5">Overhead producción</text>
+  <text x="160" y="256" text-anchor="end" fill="#334155" font-size="9.5">Margen comercial</text>
+  <text x="160" y="291" text-anchor="end" fill="#64748b" font-size="9">T. pruebas inyección</text>
+  <text x="160" y="321" text-anchor="end" fill="#64748b" font-size="9">T. EDM penetración</text>
+
+  <!-- ═══════════════════ EJE HORIZONTAL ═══════════════════ -->
+  <line x1="165" y1="345" x2="765" y2="345" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Marcas y etiquetas del eje -->
+  <!-- −10 % -->
+  <line x1="215" y1="345" x2="215" y2="351" stroke="#334155" stroke-width="1"/>
+  <text x="215" y="362" text-anchor="middle" fill="#475569" font-size="9">−10 %</text>
+  <!-- −5 % -->
+  <line x1="340" y1="345" x2="340" y2="351" stroke="#334155" stroke-width="1"/>
+  <text x="340" y="362" text-anchor="middle" fill="#475569" font-size="9">−5 %</text>
+  <!-- 0 % -->
+  <line x1="465" y1="345" x2="465" y2="354" stroke="#334155" stroke-width="1.5"/>
+  <text x="465" y="365" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">0 %</text>
+  <!-- +5 % -->
+  <line x1="590" y1="345" x2="590" y2="351" stroke="#334155" stroke-width="1"/>
+  <text x="590" y="362" text-anchor="middle" fill="#475569" font-size="9">+5 %</text>
+  <!-- +10 % -->
+  <line x1="715" y1="345" x2="715" y2="351" stroke="#334155" stroke-width="1"/>
+  <text x="715" y="362" text-anchor="middle" fill="#475569" font-size="9">+10 %</text>
+
+  <!-- Etiqueta del eje -->
+  <text x="465" y="378" text-anchor="middle" fill="#475569" font-size="9">
+    Variación de C_molde respecto al nominal (%)
+  </text>
+
+  <!-- ═══════════════════ LEYENDA ═══════════════════ -->
+  <g transform="translate(165,390)">
+    <rect width="440" height="28" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Muestra barra azul -->
+    <rect x="10" y="8" width="28" height="12" rx="2" fill="#3b82f6"/>
+    <text x="43" y="18" fill="#334155" font-size="8.5">Parámetro × 0,80 (reducción del 20 %)</text>
+    <!-- Muestra barra naranja -->
+    <rect x="230" y="8" width="28" height="12" rx="2" fill="#f97316"/>
+    <text x="263" y="18" fill="#334155" font-size="8.5">Parámetro × 1,20 (incremento del 20 %)</text>
+  </g>
+
+  <!-- ═══════════════════ NOTA AL PIE ═══════════════════ -->
+  <text x="390" y="430" text-anchor="middle" fill="#64748b" font-size="8">
+    CS-3: PP/P20 · bbox 150×120×50 mm · 2 cavidades · complejidad 5 · tolerancia normal · acabado B2 · margen 15 % · C_molde,nom = 15 701 €
+  </text>
+  <text x="390" y="443" text-anchor="middle" fill="#94a3b8" font-size="7.5">
+    Taladrado CNC (43,2 h) es el proceso con más horas en esta geometría por la gran área de huella (A_huella = 180 cm²).
+  </text>
+
+</svg>

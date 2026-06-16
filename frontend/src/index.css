@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* HeroUI v2: el base del popover es bg-transparent; forzar fondo sólido */
+[data-slot="base"][role="dialog"] {
+  background-color: hsl(var(--heroui-content1)) !important;
+}
+
+/* ── Slider de complejidad geométrica (nativo) ─────────────────────────── */
+.cmp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--cmp-color) 0%,
+    var(--cmp-color) var(--cmp-pct),
+    #e4e4e7 var(--cmp-pct),
+    #e4e4e7 100%
+  );
+  transition: background 0.2s;
+}
+.cmp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cmp-color);
+  border: 3px solid white;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+.cmp-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.cmp-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cmp-color);
+  border: 3px solid white;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+.cmp-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--cmp-color) 0%,
+    var(--cmp-color) var(--cmp-pct),
+    #e4e4e7 var(--cmp-pct),
+    #e4e4e7 100%
+  );
+}

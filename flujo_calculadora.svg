@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="840" viewBox="0 0 760 840" font-family="Arial, Helvetica, sans-serif">
+
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0,0 9,3.5 0,7" fill="#4a5568"/>
+    </marker>
+    <marker id="arr-green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0,0 9,3.5 0,7" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0,0 9,3.5 0,7" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="760" height="840" fill="#f8fafc"/>
+
+  <!-- Título -->
+  <text x="380" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">
+    FIGURA 4.5 — Diagrama de flujo de usuario: Vista Calculadora
+  </text>
+
+  <!-- ══════════════════ INICIO ══════════════════ -->
+  <ellipse cx="380" cy="44" rx="100" ry="20" fill="#1a365d"/>
+  <text x="380" y="49" text-anchor="middle" fill="white" font-size="11" font-weight="bold" letter-spacing="2">INICIO</text>
+
+  <!-- ↓ -->
+  <line x1="380" y1="64" x2="380" y2="74" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ PASO 1: Accede ══════════════════ -->
+  <rect x="270" y="76" width="220" height="44" rx="6" fill="white" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="380" y="95" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="bold">① Usuario accede</text>
+  <text x="380" y="110" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="bold">a la Calculadora</text>
+
+  <!-- ↓ -->
+  <line x1="380" y1="120" x2="380" y2="130" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ PASO 2: Materiales ══════════════════ -->
+  <rect x="270" y="132" width="220" height="50" rx="6" fill="white" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="380" y="152" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="bold">② Selecciona material plástico</text>
+  <text x="380" y="167" text-anchor="middle" fill="#4a5568" font-size="9">y acero del molde (desplegables)</text>
+
+  <!-- ↓ -->
+  <line x1="380" y1="182" x2="380" y2="192" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ PASO 3: Dimensiones ══════════════════ -->
+  <rect x="270" y="194" width="220" height="50" rx="6" fill="white" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="380" y="214" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="bold">③ Introduce dimensiones y</text>
+  <text x="380" y="229" text-anchor="middle" fill="#4a5568" font-size="9">parámetros de la pieza</text>
+
+  <!-- ↓ -->
+  <line x1="380" y1="244" x2="380" y2="254" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ DIAMANTE 1: Modo ══════════════════ -->
+  <polygon points="380,256 480,288 380,320 280,288" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="380" y="283" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">④ ¿Modo de</text>
+  <text x="380" y="298" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">mecanizado?</text>
+
+  <!-- Rama IZQUIERDA: Paramétrico -->
+  <polyline points="280,288 155,288 155,318" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Etiqueta -->
+  <rect x="177" y="276" width="92" height="18" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+  <text x="223" y="289" text-anchor="middle" fill="#1d4ed8" font-size="8.5" font-weight="bold">Paramétrico</text>
+
+  <!-- Rama DERECHA: Experto -->
+  <polyline points="480,288 605,288 605,318" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Etiqueta -->
+  <rect x="491" y="276" width="68" height="18" rx="3" fill="#dcfce7" stroke="#22c55e" stroke-width="0.8"/>
+  <text x="525" y="289" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="bold">Experto</text>
+
+  <!-- ══════════════════ PASO 5a: Paramétrico ══════════════════ -->
+  <rect x="60" y="320" width="190" height="76" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="60" y="320" width="190" height="22" rx="6" fill="#3b82f6"/>
+  <rect x="60" y="332" width="190" height="10" fill="#3b82f6"/>
+  <text x="155" y="335" text-anchor="middle" fill="white" font-size="9" font-weight="bold">⑤a MODO PARAMÉTRICO</text>
+  <text x="69"  y="354" fill="#1e40af" font-size="8.5">• Slider complejidad (1–10)</text>
+  <text x="69"  y="368" fill="#1e40af" font-size="8.5">• Simple / Media / Compleja</text>
+  <text x="69"  y="382" fill="#1e40af" font-size="8.5">• Descripción contextual del nivel</text>
+
+  <!-- Línea 5a → bridge -->
+  <line x1="155" y1="396" x2="155" y2="418" stroke="#4a5568" stroke-width="1.5"/>
+
+  <!-- ══════════════════ PASO 5b: Experto ══════════════════ -->
+  <rect x="510" y="320" width="190" height="76" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="510" y="320" width="190" height="22" rx="6" fill="#22c55e"/>
+  <rect x="510" y="332" width="190" height="10" fill="#22c55e"/>
+  <text x="605" y="335" text-anchor="middle" fill="white" font-size="9" font-weight="bold">⑤b MODO EXPERTO</text>
+  <text x="519"  y="354" fill="#166534" font-size="8.5">• Diseño CAD, fresado, EDM</text>
+  <text x="519"  y="368" fill="#166534" font-size="8.5">• Pulido, montaje, pruebas</text>
+  <text x="519"  y="382" fill="#166534" font-size="8.5">• Horas ingresadas manualmente</text>
+
+  <!-- Línea 5b → bridge -->
+  <line x1="605" y1="396" x2="605" y2="418" stroke="#4a5568" stroke-width="1.5"/>
+
+  <!-- Puente de convergencia -->
+  <line x1="155" y1="418" x2="605" y2="418" stroke="#4a5568" stroke-width="1.5"/>
+  <!-- ↓ desde centro del puente -->
+  <line x1="380" y1="418" x2="380" y2="432" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ PASO 6: Parámetros económicos ══════════════════ -->
+  <rect x="270" y="434" width="220" height="50" rx="6" fill="white" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="380" y="454" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="bold">⑥ Introduce parámetros</text>
+  <text x="380" y="469" text-anchor="middle" fill="#4a5568" font-size="9">económicos: volumen, canal caliente</text>
+
+  <!-- ↓ -->
+  <line x1="380" y1="484" x2="380" y2="496" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ PASO 7: Botón Calcular ══════════════════ -->
+  <rect x="270" y="498" width="220" height="46" rx="23" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="380" y="516" text-anchor="middle" fill="white" font-size="11" font-weight="bold">⑦  Pulsa «Calcular»</text>
+  <text x="380" y="532" text-anchor="middle" fill="#bfdbfe" font-size="8.5">→  POST /api/calcular</text>
+
+  <!-- ↓ -->
+  <line x1="380" y1="544" x2="380" y2="556" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ PASO 8: Resultados ══════════════════ -->
+  <rect x="270" y="558" width="220" height="50" rx="6" fill="white" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="380" y="578" text-anchor="middle" fill="#1e3a5f" font-size="10" font-weight="bold">⑧ App muestra el desglose</text>
+  <text x="380" y="593" text-anchor="middle" fill="#4a5568" font-size="9">de resultados y gráficos</text>
+
+  <!-- ↓ -->
+  <line x1="380" y1="608" x2="380" y2="620" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ DIAMANTE 2: ¿Guardar? ══════════════════ -->
+  <polygon points="380,622 468,654 380,686 292,654" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="380" y="649" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">⑨ ¿Guardar</text>
+  <text x="380" y="664" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">presupuesto?</text>
+
+  <!-- Rama SÍ (izquierda) -->
+  <polyline points="292,654 155,654 155,700" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <rect x="168" y="641" width="38" height="18" rx="3" fill="#dcfce7" stroke="#22c55e" stroke-width="0.8"/>
+  <text x="187" y="654" text-anchor="middle" fill="#166534" font-size="9" font-weight="bold">Sí</text>
+
+  <!-- Rama NO (derecha) -->
+  <polyline points="468,654 612,654 612,762 390,762" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+  <rect x="472" y="641" width="40" height="18" rx="3" fill="#fee2e2" stroke="#ef4444" stroke-width="0.8"/>
+  <text x="492" y="654" text-anchor="middle" fill="#dc2626" font-size="9" font-weight="bold">No</text>
+
+  <!-- ══════════════════ CAJA: Guardado ══════════════════ -->
+  <rect x="60" y="702" width="190" height="44" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="155" y="720" text-anchor="middle" fill="#166534" font-size="10" font-weight="bold">Presupuesto guardado</text>
+  <text x="155" y="735" text-anchor="middle" fill="#4b7c6f" font-size="9">en base de datos</text>
+
+  <!-- Guardado → junction -->
+  <polyline points="155,746 155,762 370,762" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+
+  <!-- Punto de unión -->
+  <circle cx="380" cy="762" r="4" fill="#4a5568"/>
+
+  <!-- ↓ al FIN -->
+  <line x1="380" y1="766" x2="380" y2="792" stroke="#4a5568" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══════════════════ FIN ══════════════════ -->
+  <ellipse cx="380" cy="806" rx="100" ry="20" fill="#1a365d"/>
+  <text x="380" y="811" text-anchor="middle" fill="white" font-size="11" font-weight="bold" letter-spacing="4">FIN</text>
+
+  <!-- ══════════════════ LEYENDA ══════════════════ -->
+  <g transform="translate(20, 833)">
+    <rect width="720" height="0" fill="none"/>
+    <!-- Leyenda inline bajo el diagrama -->
+  </g>
+
+  <!-- Nota al pie -->
+  <text x="380" y="836" text-anchor="middle" font-size="7.5" fill="#94a3b8">
+    Los pasos 5a y 5b son mutuamente excluyentes según el modo seleccionado en el paso 4.  El paso 9 es opcional.
+  </text>
+
+</svg>

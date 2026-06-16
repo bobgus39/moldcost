@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="670" viewBox="0 0 1020 670" font-family="Arial, Helvetica, sans-serif">
+
+  <!-- ── Fondo ────────────────────────────────────────────────── -->
+  <rect width="1020" height="670" fill="#f0f4f8"/>
+
+  <!-- ── Título ────────────────────────────────────────────────── -->
+  <text x="510" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a365d">
+    FIGURA 4.2 — Diagrama Entidad-Relación (E-R) — base de datos tfg_moldes
+  </text>
+
+  <!-- ════════════ LÍNEAS DE RELACIÓN (dibujadas primero) ════════════ -->
+
+  <!-- 1. PIEZAS → MATERIALES_RESINA (FK sólida) -->
+  <line x1="620" y1="154" x2="770" y2="154" stroke="#4a5568" stroke-width="1.5"/>
+  <!-- pata de gallo en PIEZAS (lado N) -->
+  <line x1="622" y1="147" x2="634" y2="154" stroke="#4a5568" stroke-width="1.2"/>
+  <line x1="622" y1="161" x2="634" y2="154" stroke="#4a5568" stroke-width="1.2"/>
+  <!-- barra en MATERIALES_RESINA (lado 1) -->
+  <line x1="768" y1="148" x2="768" y2="160" stroke="#4a5568" stroke-width="1.5"/>
+  <text x="640" y="148" font-size="9" font-weight="bold" fill="#4a5568">N</text>
+  <text x="754" y="148" font-size="9" font-weight="bold" fill="#4a5568">1</text>
+  <text x="695" y="143" text-anchor="middle" font-size="7.5" fill="#718096" font-style="italic">fabricada con</text>
+
+  <!-- 2. PRESUPUESTOS ↑ PIEZAS (FK sólida) -->
+  <line x1="510" y1="370" x2="510" y2="268" stroke="#4a5568" stroke-width="1.5"/>
+  <!-- pata de gallo en PRESUPUESTOS (lado N) -->
+  <line x1="504" y1="370" x2="510" y2="358" stroke="#4a5568" stroke-width="1.2"/>
+  <line x1="516" y1="370" x2="510" y2="358" stroke="#4a5568" stroke-width="1.2"/>
+  <!-- barra en PIEZAS (lado 1) -->
+  <line x1="504" y1="270" x2="516" y2="270" stroke="#4a5568" stroke-width="1.5"/>
+  <text x="520" y="355" font-size="9" font-weight="bold" fill="#4a5568">N</text>
+  <text x="520" y="282" font-size="9" font-weight="bold" fill="#4a5568">1</text>
+  <text x="535" y="323" font-size="7.5" fill="#718096" font-style="italic">presupuesta</text>
+
+  <!-- 3. PRESUPUESTOS → MATERIALES_ACERO (FK sólida) -->
+  <line x1="620" y1="484" x2="770" y2="451" stroke="#4a5568" stroke-width="1.5"/>
+  <!-- pata de gallo en PRESUPUESTOS -->
+  <line x1="622" y1="477" x2="633" y2="484" stroke="#4a5568" stroke-width="1.2"/>
+  <line x1="622" y1="491" x2="633" y2="484" stroke="#4a5568" stroke-width="1.2"/>
+  <!-- barra en MATERIALES_ACERO -->
+  <line x1="768" y1="445" x2="768" y2="457" stroke="#4a5568" stroke-width="1.5"/>
+  <text x="638" y="476" font-size="9" font-weight="bold" fill="#4a5568">N</text>
+  <text x="754" y="445" font-size="9" font-weight="bold" fill="#4a5568">1</text>
+  <text x="700" y="462" text-anchor="middle" font-size="7.5" fill="#718096" font-style="italic">molde de</text>
+
+  <!-- 4. TARIFAS_PROCESO ⇢ PRESUPUESTOS (snapshot JSON, discontinua) -->
+  <line x1="250" y1="440" x2="400" y2="484" stroke="#805ad5" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="318" y="452" text-anchor="middle" font-size="7.5" fill="#805ad5" font-style="italic">snapshot JSON</text>
+
+  <!-- 5. FACTORES_RECARGO ⇢ PRESUPUESTOS (snapshot JSON, discontinua, codo) -->
+  <path d="M140,202 L140,330 L430,330 L430,370" stroke="#805ad5" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/>
+  <text x="283" y="324" text-anchor="middle" font-size="7.5" fill="#805ad5" font-style="italic">snapshot JSON</text>
+
+  <!-- ════════════ ENTIDAD: FACTORES_RECARGO (x=30, y=40, 220×162) ════════════ -->
+  <g transform="translate(30,40)">
+    <rect width="220" height="162" rx="4" fill="white" stroke="#a0aec0" stroke-width="1"/>
+    <rect width="220" height="30" rx="4" fill="#553c9a"/>
+    <rect y="26" width="220" height="4" fill="#553c9a"/>
+    <text x="110" y="20" text-anchor="middle" fill="white" font-size="9.5" font-weight="bold">FACTORES_RECARGO</text>
+    <!-- id PK -->
+    <rect y="30" width="220" height="22" fill="#fffff0"/>
+    <rect y="30" width="3" height="22" fill="#d97706"/>
+    <text x="8"  y="45" fill="#92400e" font-size="7.5" font-weight="bold">PK</text>
+    <text x="27" y="45" fill="#1a202c" font-size="9">id</text>
+    <text x="216" y="45" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- clave UK -->
+    <rect y="52" width="220" height="22" fill="#f0fff4"/>
+    <rect y="52" width="3" height="22" fill="#38a169"/>
+    <text x="8"  y="67" fill="#22543d" font-size="7.5" font-weight="bold">UK</text>
+    <text x="27" y="67" fill="#1a202c" font-size="9">clave</text>
+    <text x="216" y="67" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(60)</text>
+    <!-- valor -->
+    <rect y="74" width="220" height="22" fill="white"/>
+    <text x="8" y="89" fill="#1a202c" font-size="9">valor</text>
+    <text x="216" y="89" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(10,4)</text>
+    <!-- descripcion -->
+    <rect y="96" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="111" fill="#1a202c" font-size="9">descripcion</text>
+    <text x="216" y="111" text-anchor="end" fill="#9ca3af" font-size="7.5">TEXT</text>
+    <!-- fuente -->
+    <rect y="118" width="220" height="22" fill="white"/>
+    <text x="8" y="133" fill="#1a202c" font-size="9">fuente</text>
+    <text x="216" y="133" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(255)</text>
+    <!-- fecha -->
+    <rect y="140" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="155" fill="#1a202c" font-size="9">fecha</text>
+    <text x="216" y="155" text-anchor="end" fill="#9ca3af" font-size="7.5">DATETIME</text>
+    <!-- separadores -->
+    <line x1="0" y1="52"  x2="220" y2="52"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="74"  x2="220" y2="74"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="96"  x2="220" y2="96"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="118" x2="220" y2="118" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="140" x2="220" y2="140" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect width="220" height="162" rx="4" fill="none" stroke="#553c9a" stroke-width="1.5"/>
+  </g>
+
+  <!-- ════════════ ENTIDAD: PIEZAS (x=400, y=40, 220×228) ════════════ -->
+  <g transform="translate(400,40)">
+    <rect width="220" height="228" rx="4" fill="white" stroke="#a0aec0" stroke-width="1"/>
+    <rect width="220" height="30" rx="4" fill="#2c7a7b"/>
+    <rect y="26" width="220" height="4" fill="#2c7a7b"/>
+    <text x="110" y="20" text-anchor="middle" fill="white" font-size="9.5" font-weight="bold">PIEZAS</text>
+    <!-- id PK -->
+    <rect y="30" width="220" height="22" fill="#fffff0"/>
+    <rect y="30" width="3" height="22" fill="#d97706"/>
+    <text x="8"  y="45" fill="#92400e" font-size="7.5" font-weight="bold">PK</text>
+    <text x="27" y="45" fill="#1a202c" font-size="9">id</text>
+    <text x="216" y="45" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- material_resina_id FK -->
+    <rect y="52" width="220" height="22" fill="#ebf8ff"/>
+    <rect y="52" width="3" height="22" fill="#3182ce"/>
+    <text x="8"  y="67" fill="#1a4a7a" font-size="7.5" font-weight="bold">FK</text>
+    <text x="27" y="67" fill="#1a202c" font-size="9">material_resina_id</text>
+    <text x="216" y="67" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- nombre -->
+    <rect y="74" width="220" height="22" fill="white"/>
+    <text x="8" y="89" fill="#1a202c" font-size="9">nombre</text>
+    <text x="216" y="89" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(150)</text>
+    <!-- masa_g -->
+    <rect y="96" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="111" fill="#1a202c" font-size="9">masa_g</text>
+    <text x="216" y="111" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(10,3)</text>
+    <!-- espesor_max_mm -->
+    <rect y="118" width="220" height="22" fill="white"/>
+    <text x="8" y="133" fill="#1a202c" font-size="9">espesor_max_mm</text>
+    <text x="216" y="133" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(8,2)</text>
+    <!-- volumen_cm3 -->
+    <rect y="140" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="155" fill="#1a202c" font-size="9">volumen_cm3</text>
+    <text x="216" y="155" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(10,4)</text>
+    <!-- bbox -->
+    <rect y="162" width="220" height="22" fill="white"/>
+    <text x="8" y="177" fill="#1a202c" font-size="9">bbox_x / y / z_mm</text>
+    <text x="216" y="177" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(8,2) ×3</text>
+    <!-- acabado_spi -->
+    <rect y="184" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="199" fill="#1a202c" font-size="9">acabado_spi</text>
+    <text x="216" y="199" text-anchor="end" fill="#9ca3af" font-size="7.5">ENUM (SPI A–D)</text>
+    <!-- tolerancia -->
+    <rect y="206" width="220" height="22" fill="white"/>
+    <text x="8" y="221" fill="#1a202c" font-size="9">tolerancia</text>
+    <text x="216" y="221" text-anchor="end" fill="#9ca3af" font-size="7.5">ENUM</text>
+    <!-- separadores -->
+    <line x1="0" y1="52"  x2="220" y2="52"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="74"  x2="220" y2="74"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="96"  x2="220" y2="96"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="118" x2="220" y2="118" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="140" x2="220" y2="140" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="162" x2="220" y2="162" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="184" x2="220" y2="184" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="206" x2="220" y2="206" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect width="220" height="228" rx="4" fill="none" stroke="#2c7a7b" stroke-width="1.5"/>
+  </g>
+
+  <!-- ════════════ ENTIDAD: MATERIALES_RESINA (x=770, y=40, 220×228) ════════════ -->
+  <g transform="translate(770,40)">
+    <rect width="220" height="228" rx="4" fill="white" stroke="#a0aec0" stroke-width="1"/>
+    <rect width="220" height="30" rx="4" fill="#276749"/>
+    <rect y="26" width="220" height="4" fill="#276749"/>
+    <text x="110" y="20" text-anchor="middle" fill="white" font-size="9.5" font-weight="bold">MATERIALES_RESINA</text>
+    <!-- id PK -->
+    <rect y="30" width="220" height="22" fill="#fffff0"/>
+    <rect y="30" width="3" height="22" fill="#d97706"/>
+    <text x="8"  y="45" fill="#92400e" font-size="7.5" font-weight="bold">PK</text>
+    <text x="27" y="45" fill="#1a202c" font-size="9">id</text>
+    <text x="216" y="45" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- abreviatura UK -->
+    <rect y="52" width="220" height="22" fill="#f0fff4"/>
+    <rect y="52" width="3" height="22" fill="#38a169"/>
+    <text x="8"  y="67" fill="#22543d" font-size="7.5" font-weight="bold">UK</text>
+    <text x="27" y="67" fill="#1a202c" font-size="9">abreviatura</text>
+    <text x="216" y="67" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(20)</text>
+    <!-- nombre -->
+    <rect y="74" width="220" height="22" fill="white"/>
+    <text x="8" y="89" fill="#1a202c" font-size="9">nombre</text>
+    <text x="216" y="89" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(100)</text>
+    <!-- densidad -->
+    <rect y="96" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="111" fill="#1a202c" font-size="9">densidad_g_cm3</text>
+    <text x="216" y="111" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(6,3)</text>
+    <!-- difusividad -->
+    <rect y="118" width="220" height="22" fill="white"/>
+    <text x="8" y="133" fill="#1a202c" font-size="9">difusividad_termica_m2s</text>
+    <text x="216" y="133" text-anchor="end" fill="#9ca3af" font-size="7.5">DOUBLE</text>
+    <!-- temp_masa -->
+    <rect y="140" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="155" fill="#1a202c" font-size="9">temp_masa_c</text>
+    <text x="216" y="155" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(5,1)</text>
+    <!-- temp_molde -->
+    <rect y="162" width="220" height="22" fill="white"/>
+    <text x="8" y="177" fill="#1a202c" font-size="9">temp_molde_c</text>
+    <text x="216" y="177" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(5,1)</text>
+    <!-- temp_expulsion -->
+    <rect y="184" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="199" fill="#1a202c" font-size="9">temp_expulsion_c</text>
+    <text x="216" y="199" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(5,1)</text>
+    <!-- precio_kg -->
+    <rect y="206" width="220" height="22" fill="white"/>
+    <text x="8" y="221" fill="#1a202c" font-size="9">precio_kg_eur</text>
+    <text x="216" y="221" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(8,3)</text>
+    <!-- separadores -->
+    <line x1="0" y1="52"  x2="220" y2="52"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="74"  x2="220" y2="74"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="96"  x2="220" y2="96"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="118" x2="220" y2="118" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="140" x2="220" y2="140" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="162" x2="220" y2="162" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="184" x2="220" y2="184" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="206" x2="220" y2="206" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect width="220" height="228" rx="4" fill="none" stroke="#276749" stroke-width="1.5"/>
+  </g>
+
+  <!-- ════════════ ENTIDAD: TARIFAS_PROCESO (x=30, y=370, 220×140) ════════════ -->
+  <g transform="translate(30,370)">
+    <rect width="220" height="140" rx="4" fill="white" stroke="#a0aec0" stroke-width="1"/>
+    <rect width="220" height="30" rx="4" fill="#2c5282"/>
+    <rect y="26" width="220" height="4" fill="#2c5282"/>
+    <text x="110" y="20" text-anchor="middle" fill="white" font-size="9.5" font-weight="bold">TARIFAS_PROCESO</text>
+    <!-- id PK -->
+    <rect y="30" width="220" height="22" fill="#fffff0"/>
+    <rect y="30" width="3" height="22" fill="#d97706"/>
+    <text x="8"  y="45" fill="#92400e" font-size="7.5" font-weight="bold">PK</text>
+    <text x="27" y="45" fill="#1a202c" font-size="9">id</text>
+    <text x="216" y="45" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- proceso UK -->
+    <rect y="52" width="220" height="22" fill="#f0fff4"/>
+    <rect y="52" width="3" height="22" fill="#38a169"/>
+    <text x="8"  y="67" fill="#22543d" font-size="7.5" font-weight="bold">UK</text>
+    <text x="27" y="67" fill="#1a202c" font-size="9">proceso</text>
+    <text x="216" y="67" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(80)</text>
+    <!-- tarifa_eur_hora -->
+    <rect y="74" width="220" height="22" fill="white"/>
+    <text x="8" y="89" fill="#1a202c" font-size="9">tarifa_eur_hora</text>
+    <text x="216" y="89" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(8,2)</text>
+    <!-- descripcion -->
+    <rect y="96" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="111" fill="#1a202c" font-size="9">descripcion</text>
+    <text x="216" y="111" text-anchor="end" fill="#9ca3af" font-size="7.5">TEXT</text>
+    <!-- fuente -->
+    <rect y="118" width="220" height="22" fill="white"/>
+    <text x="8" y="133" fill="#1a202c" font-size="9">fuente</text>
+    <text x="216" y="133" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(255)</text>
+    <!-- separadores -->
+    <line x1="0" y1="52"  x2="220" y2="52"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="74"  x2="220" y2="74"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="96"  x2="220" y2="96"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="118" x2="220" y2="118" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect width="220" height="140" rx="4" fill="none" stroke="#2c5282" stroke-width="1.5"/>
+  </g>
+
+  <!-- ════════════ ENTIDAD: PRESUPUESTOS (x=400, y=370, 220×228) ════════════ -->
+  <g transform="translate(400,370)">
+    <rect width="220" height="228" rx="4" fill="white" stroke="#a0aec0" stroke-width="1"/>
+    <rect width="220" height="30" rx="4" fill="#c53030"/>
+    <rect y="26" width="220" height="4" fill="#c53030"/>
+    <text x="110" y="20" text-anchor="middle" fill="white" font-size="9.5" font-weight="bold">PRESUPUESTOS</text>
+    <!-- id PK -->
+    <rect y="30" width="220" height="22" fill="#fffff0"/>
+    <rect y="30" width="3" height="22" fill="#d97706"/>
+    <text x="8"  y="45" fill="#92400e" font-size="7.5" font-weight="bold">PK</text>
+    <text x="27" y="45" fill="#1a202c" font-size="9">id</text>
+    <text x="216" y="45" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- pieza_id FK -->
+    <rect y="52" width="220" height="22" fill="#ebf8ff"/>
+    <rect y="52" width="3" height="22" fill="#3182ce"/>
+    <text x="8"  y="67" fill="#1a4a7a" font-size="7.5" font-weight="bold">FK</text>
+    <text x="27" y="67" fill="#1a202c" font-size="9">pieza_id</text>
+    <text x="216" y="67" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- material_acero_id FK -->
+    <rect y="74" width="220" height="22" fill="#ebf8ff"/>
+    <rect y="74" width="3" height="22" fill="#3182ce"/>
+    <text x="8"  y="89" fill="#1a4a7a" font-size="7.5" font-weight="bold">FK</text>
+    <text x="27" y="89" fill="#1a202c" font-size="9">material_acero_id</text>
+    <text x="216" y="89" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- n_cavidades -->
+    <rect y="96" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="111" fill="#1a202c" font-size="9">n_cavidades</text>
+    <text x="216" y="111" text-anchor="end" fill="#9ca3af" font-size="7.5">SMALLINT</text>
+    <!-- volumen_produccion -->
+    <rect y="118" width="220" height="22" fill="white"/>
+    <text x="8" y="133" fill="#1a202c" font-size="9">volumen_produccion</text>
+    <text x="216" y="133" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- margen_pct -->
+    <rect y="140" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="155" fill="#1a202c" font-size="9">margen_pct</text>
+    <text x="216" y="155" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(5,2)</text>
+    <!-- coste_molde_eur -->
+    <rect y="162" width="220" height="22" fill="white"/>
+    <text x="8" y="177" fill="#1a202c" font-size="9">coste_molde_eur</text>
+    <text x="216" y="177" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(12,2)</text>
+    <!-- coste_pieza_eur -->
+    <rect y="184" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="199" fill="#1a202c" font-size="9">coste_pieza_eur</text>
+    <text x="216" y="199" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(10,4)</text>
+    <!-- desglose_json -->
+    <rect y="206" width="220" height="22" fill="#fff5f5"/>
+    <text x="8" y="221" fill="#1a202c" font-size="9">desglose_json</text>
+    <text x="216" y="221" text-anchor="end" fill="#9ca3af" font-size="7.5">JSON (snapshot)</text>
+    <!-- separadores -->
+    <line x1="0" y1="52"  x2="220" y2="52"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="74"  x2="220" y2="74"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="96"  x2="220" y2="96"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="118" x2="220" y2="118" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="140" x2="220" y2="140" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="162" x2="220" y2="162" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="184" x2="220" y2="184" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="206" x2="220" y2="206" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect width="220" height="228" rx="4" fill="none" stroke="#c53030" stroke-width="1.5"/>
+  </g>
+
+  <!-- ════════════ ENTIDAD: MATERIALES_ACERO (x=770, y=370, 220×162) ════════════ -->
+  <g transform="translate(770,370)">
+    <rect width="220" height="162" rx="4" fill="white" stroke="#a0aec0" stroke-width="1"/>
+    <rect width="220" height="30" rx="4" fill="#975a16"/>
+    <rect y="26" width="220" height="4" fill="#975a16"/>
+    <text x="110" y="20" text-anchor="middle" fill="white" font-size="9.5" font-weight="bold">MATERIALES_ACERO</text>
+    <!-- id PK -->
+    <rect y="30" width="220" height="22" fill="#fffff0"/>
+    <rect y="30" width="3" height="22" fill="#d97706"/>
+    <text x="8"  y="45" fill="#92400e" font-size="7.5" font-weight="bold">PK</text>
+    <text x="27" y="45" fill="#1a202c" font-size="9">id</text>
+    <text x="216" y="45" text-anchor="end" fill="#9ca3af" font-size="7.5">INT UNSIGNED</text>
+    <!-- designacion -->
+    <rect y="52" width="220" height="22" fill="white"/>
+    <text x="8" y="67" fill="#1a202c" font-size="9">designacion</text>
+    <text x="216" y="67" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(60)</text>
+    <!-- norma -->
+    <rect y="74" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="89" fill="#1a202c" font-size="9">norma</text>
+    <text x="216" y="89" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(40)</text>
+    <!-- precio_kg_eur -->
+    <rect y="96" width="220" height="22" fill="white"/>
+    <text x="8" y="111" fill="#1a202c" font-size="9">precio_kg_eur</text>
+    <text x="216" y="111" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(8,3)</text>
+    <!-- densidad_g_cm3 -->
+    <rect y="118" width="220" height="22" fill="#f7fafc"/>
+    <text x="8" y="133" fill="#1a202c" font-size="9">densidad_g_cm3</text>
+    <text x="216" y="133" text-anchor="end" fill="#9ca3af" font-size="7.5">DECIMAL(6,3)</text>
+    <!-- uso -->
+    <rect y="140" width="220" height="22" fill="white"/>
+    <text x="8" y="155" fill="#1a202c" font-size="9">uso</text>
+    <text x="216" y="155" text-anchor="end" fill="#9ca3af" font-size="7.5">VARCHAR(255)</text>
+    <!-- separadores -->
+    <line x1="0" y1="52"  x2="220" y2="52"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="74"  x2="220" y2="74"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="96"  x2="220" y2="96"  stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="118" x2="220" y2="118" stroke="#e2e8f0" stroke-width="0.5"/>
+    <line x1="0" y1="140" x2="220" y2="140" stroke="#e2e8f0" stroke-width="0.5"/>
+    <rect width="220" height="162" rx="4" fill="none" stroke="#975a16" stroke-width="1.5"/>
+  </g>
+
+  <!-- ════════════ LEYENDA ════════════ -->
+  <g transform="translate(30,622)">
+    <rect width="460" height="36" rx="4" fill="white" stroke="#cbd5e0" stroke-width="1"/>
+    <!-- FK sólida -->
+    <line x1="10" y1="13" x2="35" y2="13" stroke="#4a5568" stroke-width="1.5"/>
+    <text x="40" y="17" font-size="8" fill="#4a5568">Relación FK (clave foránea)</text>
+    <!-- Snapshot discontinua -->
+    <line x1="170" y1="13" x2="195" y2="13" stroke="#805ad5" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="200" y="17" font-size="8" fill="#805ad5">Referencia lógica (snapshot en JSON)</text>
+    <!-- Badges -->
+    <rect x="10"  y="23" width="16" height="9" rx="1" fill="#fffff0" stroke="#d97706" stroke-width="0.5"/>
+    <text x="12"  y="31" font-size="6.5" fill="#92400e" font-weight="bold">PK</text>
+    <text x="30"  y="31" font-size="7.5" fill="#4a5568">Clave primaria</text>
+    <rect x="120" y="23" width="16" height="9" rx="1" fill="#ebf8ff" stroke="#3182ce" stroke-width="0.5"/>
+    <text x="122" y="31" font-size="6.5" fill="#1a4a7a" font-weight="bold">FK</text>
+    <text x="140" y="31" font-size="7.5" fill="#4a5568">Clave foránea</text>
+    <rect x="240" y="23" width="16" height="9" rx="1" fill="#f0fff4" stroke="#38a169" stroke-width="0.5"/>
+    <text x="242" y="31" font-size="6.5" fill="#22543d" font-weight="bold">UK</text>
+    <text x="260" y="31" font-size="7.5" fill="#4a5568">Restricción única</text>
+  </g>
+
+  <!-- Nota al pie -->
+  <text x="510" y="662" text-anchor="middle" font-size="7.5" fill="#a0aec0">
+    PIEZAS actúa como entidad intermedia. FACTORES_RECARGO y TARIFAS_PROCESO no tienen FK explícita: sus valores se capturan en desglose_json al calcular.
+  </text>
+</svg>
