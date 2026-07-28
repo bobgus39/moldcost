@@ -58,7 +58,7 @@ export default function Coeficientes() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold">Coeficientes de coste</h1>
+      <h1 className="text-xl sm:text-2xl font-bold">Coeficientes de coste</h1>
       <p className="text-gray-600 text-sm">
         Todos los valores provienen de la base de datos y se pueden editar. Cada cambio queda registrado con su fuente y motivo.
       </p>
@@ -75,24 +75,39 @@ export default function Coeficientes() {
             {items.map(c => (
               <div
                 key={c.id}
-                className="flex justify-between items-center py-2 border-b last:border-0 gap-4 flex-wrap"
+                className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 border-b last:border-0 gap-2 sm:gap-4"
               >
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium truncate">{c.nombre}</p>
-                  <p className="text-xs text-gray-500 truncate">{c.descripcion}</p>
+                  <p className="font-medium break-words">{c.nombre}</p>
+                  <p className="text-xs text-gray-500 break-words">{c.descripcion}</p>
                 </div>
-                <div className="text-right shrink-0">
-                  <p className="font-mono font-semibold">{c.valor} <span className="text-gray-400 text-sm">{c.unidad}</span></p>
-                  <p className="text-xs text-gray-400">{new Date(c.fecha_actualizacion).toLocaleDateString('es-ES')}</p>
+                <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 shrink-0">
+                  <div className="text-left sm:text-right">
+                    <p className="font-mono font-semibold whitespace-nowrap">
+                      {c.valor} <span className="text-gray-400 text-sm">{c.unidad}</span>
+                    </p>
+                    <p className="text-xs text-gray-400 whitespace-nowrap">
+                      {new Date(c.fecha_actualizacion).toLocaleDateString('es-ES')}
+                    </p>
+                  </div>
+                  <Button size="sm" variant="flat" className="shrink-0" onPress={() => abrirModal(c)}>
+                    Editar
+                  </Button>
                 </div>
-                <Button size="sm" variant="flat" onPress={() => abrirModal(c)}>Editar</Button>
               </div>
             ))}
           </CardBody>
         </Card>
       ))}
 
-      <Modal isOpen={isOpen} onClose={onClose} size="lg">
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        size="lg"
+        placement="center"
+        scrollBehavior="inside"
+        classNames={{ base: 'mx-2 my-2 sm:mx-6 max-h-[92dvh]' }}
+      >
         <ModalContent>
           <ModalHeader>{seleccionado?.nombre}</ModalHeader>
           <ModalBody className="flex flex-col gap-3">

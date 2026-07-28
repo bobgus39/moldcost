@@ -29,9 +29,9 @@ export default function ListaPresupuestos() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Presupuestos guardados</h1>
-        <div className="flex gap-2">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+        <h1 className="text-xl sm:text-2xl font-bold">Presupuestos guardados</h1>
+        <div className="flex gap-2 shrink-0">
           <Button
             as="a"
             href="/api/admin/exportar-csv"
@@ -39,10 +39,18 @@ export default function ListaPresupuestos() {
             variant="flat"
             color="default"
             size="sm"
+            className="flex-1 sm:flex-none"
           >
             Exportar CSV
           </Button>
-          <Button color="primary" onPress={() => navigate('/presupuestos/nuevo')}>+ Nuevo</Button>
+          <Button
+            color="primary"
+            size="sm"
+            className="flex-1 sm:flex-none"
+            onPress={() => navigate('/presupuestos/nuevo')}
+          >
+            + Nuevo
+          </Button>
         </div>
       </div>
 
@@ -51,26 +59,35 @@ export default function ListaPresupuestos() {
       ) : (
         presupuestos.map(p => (
           <Card key={p.id} isPressable onPress={() => navigate(`/presupuestos/${p.id}`)}>
-            <CardBody className="flex flex-row justify-between items-center gap-4 flex-wrap">
-              <div>
-                <p className="font-semibold">{p.pieza_nombre}</p>
-                <p className="text-sm text-gray-500">
-                  {p.proyecto_nombre} · {p.resina_abreviatura} / {p.acero_designacion} ·{' '}
+            <CardBody className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4">
+              <div className="min-w-0 flex-1 text-left">
+                <p className="font-semibold break-words">{p.pieza_nombre}</p>
+                <div className="text-sm text-gray-500 flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-0.5">
+                  <span className="break-words">
+                    {p.proyecto_nombre} · {p.resina_abreviatura} / {p.acero_designacion}
+                  </span>
                   <Chip size="sm" variant="flat">{p.n_cavidades} cav.</Chip>
-                </p>
+                </div>
               </div>
-              <div className="text-right">
-                <p className="font-semibold">{p.coste_molde_eur.toLocaleString('es-ES')} €</p>
-                <p className="text-sm text-gray-500">{p.coste_pieza_eur.toFixed(4)} €/pieza</p>
+              <div className="flex items-center justify-between gap-3 sm:gap-4 shrink-0">
+                <div className="text-left sm:text-right">
+                  <p className="font-semibold whitespace-nowrap">
+                    {p.coste_molde_eur.toLocaleString('es-ES')} €
+                  </p>
+                  <p className="text-sm text-gray-500 whitespace-nowrap">
+                    {p.coste_pieza_eur.toFixed(4)} €/pieza
+                  </p>
+                </div>
+                <Button
+                  size="sm"
+                  color="danger"
+                  variant="flat"
+                  className="shrink-0"
+                  onPress={(e) => handleEliminar(e as unknown as React.MouseEvent, p.id)}
+                >
+                  Eliminar
+                </Button>
               </div>
-              <Button
-                size="sm"
-                color="danger"
-                variant="flat"
-                onPress={(e) => handleEliminar(e as unknown as React.MouseEvent, p.id)}
-              >
-                Eliminar
-              </Button>
             </CardBody>
           </Card>
         ))

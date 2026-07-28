@@ -1,0 +1,447 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office'
+      xmlns:w='urn:schemas-microsoft-com:office:word'
+      xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="UTF-8"/>
+<meta name=ProgId content=Word.Document/>
+<meta name=Generator content='Microsoft Word 15'/>
+<title>Metodología de cálculo del coste del molde de inyección</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; margin: 2.5cm 3cm; color: #1a1a1a; }
+  h1   { font-size: 16pt; font-weight: bold; color: #1a365d; border-bottom: 2px solid #1a365d; padding-bottom: 4pt; margin-top: 0; }
+  h2   { font-size: 13pt; font-weight: bold; color: #2d5986; margin-top: 18pt; margin-bottom: 4pt; }
+  h3   { font-size: 11pt; font-weight: bold; color: #3b6ea8; margin-top: 12pt; margin-bottom: 2pt; }
+  p    { margin: 4pt 0 6pt 0; line-height: 1.45; }
+  .formula {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10.5pt;
+    background: #f0f4f8;
+    border-left: 3px solid #2d5986;
+    padding: 6pt 10pt;
+    margin: 6pt 0 8pt 0;
+    display: block;
+    white-space: pre;
+  }
+  .sub-formula {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    color: #1a1a1a;
+    margin: 2pt 0;
+    display: block;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8pt 0 12pt 0;
+    font-size: 10pt;
+  }
+  th {
+    background: #1a365d;
+    color: white;
+    padding: 5pt 8pt;
+    text-align: left;
+    font-weight: bold;
+  }
+  td {
+    padding: 4pt 8pt;
+    border: 1px solid #c8d8ea;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f0f4f8; }
+  .note {
+    font-size: 9.5pt;
+    color: #555;
+    font-style: italic;
+    margin: 2pt 0 8pt 0;
+  }
+  .section-num { color: #1a365d; }
+  ul { margin: 4pt 0 6pt 20pt; }
+  li { margin-bottom: 3pt; }
+</style>
+</head>
+<body>
+
+<h1>Metodología de cálculo del coste del molde de inyección</h1>
+<p class="note">Documento técnico — Sistema de presupuestación de moldes de inyección (TFG)<br/>
+Módulos: <code>backend/src/services/calculadora/molde.ts</code> y <code>horas.ts</code></p>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<h2><span class="section-num">1.</span> Estructura general</h2>
+
+<p>El coste total del molde se calcula como la suma de seis partidas de coste a las que se aplica sucesivamente el overhead de producción y el margen comercial:</p>
+
+<span class="formula">C_molde_subtotal = C_diseño + C_material + C_mecanizado + C_acabado + C_montaje + C_pruebas
+
+C_molde_total = C_molde_subtotal × (1 + overhead) × (1 + margen)</span>
+
+<table>
+  <tr><th>Símbolo</th><th>Descripción</th><th>Valor por defecto</th></tr>
+  <tr><td>overhead</td><td>Fracción de costes indirectos de producción (amortización maquinaria, energía, estructura)</td><td>0,20 (20 %)</td></tr>
+  <tr><td>margen</td><td>Margen comercial aplicado sobre el coste con overhead (introducido por el usuario)</td><td>variable</td></tr>
+</table>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<h2><span class="section-num">2.</span> Estimación de horas (modo paramétrico)</h2>
+
+<p>El sistema dispone de dos modos de introducción de horas. En el <strong>modo paramétrico</strong>, las horas de cada proceso se estiman automáticamente a partir de las dimensiones de la pieza, el índice de complejidad y el número de cavidades, siguiendo un modelo de tipo ley potencial inspirado en el método Boothroyd-Dewhurst (BD). En el <strong>modo experto</strong>, el usuario introduce las horas directamente (véase sección 3).</p>
+
+<h3>2.1 Variables derivadas previas</h3>
+
+<span class="formula">V_cm3   = (bbox_x / 10) × (bbox_y / 10) × (bbox_z / 10)   [cm³]
+V_norm  = V_cm3 / 100                                         [adimensional; 1 ≡ 100 cm³]
+fc      = complejidad / 5                                     [adimensional; 1 cuando complejidad = 5]
+A_huella = (bbox_x / 10) × (bbox_y / 10)                     [cm²]
+A_cav   = A_huella × 2,2 × n_cavidades                       [cm²; área superficial total de cavidades]</span>
+
+<p class="note">Las dimensiones bbox_x, bbox_y, bbox_z son el bounding box de la pieza en mm. El factor 2,2 es una aproximación BD del cociente entre área superficial real de la cavidad y su huella en planta.</p>
+
+<h3>2.2 Horas de diseño CAD/CAM</h3>
+
+<p>Las horas de diseño crecen con el número de cavidades y correderas, y se escalan con la complejidad mediante un exponente <em>k_comp_exp</em>:</p>
+
+<span class="formula">H_base  = k_base_diseno + k_cav_diseno × n_cavidades + k_corredera_diseno × n_correderas
+H_diseno = H_base × (complejidad / 5) ^ k_comp_exp</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Descripción</th><th>Valor BD</th></tr>
+  <tr><td>k_base_diseno</td><td>Horas base de diseño para una cavidad sin correderas</td><td>25 h</td></tr>
+  <tr><td>k_cav_diseno</td><td>Horas adicionales por cada cavidad</td><td>8 h/cav</td></tr>
+  <tr><td>k_corredera_diseno</td><td>Horas adicionales por cada corredera</td><td>12 h/cor</td></tr>
+  <tr><td>k_comp_exp</td><td>Exponente de escala de complejidad</td><td>1,2</td></tr>
+</table>
+
+<h3>2.3 Horas de fresado CNC</h3>
+
+<p>Ley potencial sobre el volumen normalizado, modificada por complejidad y raíz cuadrada de cavidades (economías de escala en herramienta multi-cavidad):</p>
+
+<span class="formula">H_fresado = k_fresado × V_norm ^ exp_vol_fr × fc ^ exp_comp_fr × √n_cavidades</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Descripción</th><th>Valor BD</th></tr>
+  <tr><td>k_fresado_A</td><td>Coeficiente principal</td><td>12 h</td></tr>
+  <tr><td>k_fresado_exp_vol</td><td>Exponente del volumen (sublineal)</td><td>0,4</td></tr>
+  <tr><td>k_fresado_exp_comp</td><td>Exponente de complejidad</td><td>1,0</td></tr>
+</table>
+
+<h3>2.4 Horas de torneado CNC</h3>
+
+<p>Solo depende del volumen (el torneado aplica principalmente a bebederos, mazarota y columnas de guía):</p>
+
+<span class="formula">H_torneado = k_torneado × V_norm ^ exp_vol_torn</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor BD</th></tr>
+  <tr><td>k_torneado_A</td><td>3,0 h</td></tr>
+  <tr><td>k_torneado_exp_vol</td><td>0,3</td></tr>
+</table>
+
+<h3>2.5 Horas de taladrado profundo (canales de refrigeración)</h3>
+
+<p>Proporcional al área de huella y al número de cavidades, ya que cada cavidad necesita su propio circuito de refrigeración:</p>
+
+<span class="formula">H_taladrado = k_taladrado × A_huella_cm2 × n_cavidades</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor BD</th></tr>
+  <tr><td>k_taladrado_A</td><td>0,12 h/cm²/cavidad</td></tr>
+</table>
+
+<h3>2.6 Horas de EDM por penetración (electroerosión)</h3>
+
+<p>Depende linealmente de la complejidad y del número de cavidades (más detalles y geometrías requieren más electrodos y pasadas):</p>
+
+<span class="formula">H_edm_penetracion = k_edm_pen × (complejidad / 5) × n_cavidades</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor BD</th></tr>
+  <tr><td>k_edm_pen_A</td><td>4,0 h/cavidad a complejidad media</td></tr>
+</table>
+
+<h3>2.7 Horas de EDM por hilo (WEDM)</h3>
+
+<p>Se usa principalmente para cortar particiones, punzones y matrices; escala solo con la complejidad:</p>
+
+<span class="formula">H_edm_hilo = k_edm_hilo × (complejidad / 5)</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor BD</th></tr>
+  <tr><td>k_edm_hilo_A</td><td>1,5 h a complejidad media</td></tr>
+</table>
+
+<h3>2.8 Horas de rectificado</h3>
+
+<p>Proporcional al área de huella (superficies de partición y apoyo de placas):</p>
+
+<span class="formula">H_rectificado = k_rect × A_huella_cm2</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor BD</th></tr>
+  <tr><td>k_rect_A</td><td>0,04 h/cm²</td></tr>
+</table>
+
+<h3>2.9 Horas de pulido manual</h3>
+
+<p>Las horas de pulido dependen del área superficial total de las cavidades y del grado de acabado SPI requerido. Para acabados del grupo D (texturizado) las horas son cero porque el texturizado se subcontrata (su coste se imputa como recargo en C_acabado):</p>
+
+<span class="formula">H_pulido = h_por_cm2[grupo_SPI] × A_cav_cm2</span>
+
+<table>
+  <tr><th>Grupo SPI</th><th>Ejemplos</th><th>h/cm² (h_pulido_X_cm2)</th></tr>
+  <tr><td>A</td><td>A1, A2, A3 — espejo</td><td>0,18 h/cm²</td></tr>
+  <tr><td>B</td><td>B1, B2, B3 — semi-brillo</td><td>0,07 h/cm²</td></tr>
+  <tr><td>C</td><td>C1, C2, C3 — mate industrial</td><td>0,02 h/cm²</td></tr>
+  <tr><td>D</td><td>D1, D2, D3 — texturizado</td><td>0 (subcontratado)</td></tr>
+</table>
+
+<h3>2.10 Horas de montaje y ajuste</h3>
+
+<span class="formula">H_montaje = k_montaje + k_montaje_cav_extra × (n_cavidades - 1) + k_montaje_corredera × n_correderas</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor BD</th></tr>
+  <tr><td>k_montaje</td><td>8 h base</td></tr>
+  <tr><td>k_montaje_cav_extra</td><td>3 h por cavidad adicional</td></tr>
+  <tr><td>k_montaje_corredera</td><td>5 h por corredera</td></tr>
+</table>
+
+<h3>2.11 Horas de pruebas de inyección (tryout)</h3>
+
+<span class="formula">H_pruebas = k_pruebas + k_pruebas_cav × n_cavidades + k_pruebas_corredera × n_correderas</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor BD</th></tr>
+  <tr><td>k_pruebas</td><td>4 h base</td></tr>
+  <tr><td>k_pruebas_cav</td><td>1 h por cavidad</td></tr>
+  <tr><td>k_pruebas_corredera</td><td>2 h por corredera</td></tr>
+</table>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<h2><span class="section-num">3.</span> Cálculo de costes por partida</h2>
+
+<h3>3.1 Coste de diseño CAD/CAM</h3>
+
+<span class="formula">C_diseño = H_diseno × T_diseno_cad_cam</span>
+
+<table>
+  <tr><th>Tarifa</th><th>Descripción</th><th>Valor orientativo</th></tr>
+  <tr><td>T_diseno_cad_cam</td><td>Tarifa horaria de diseño CAD/CAM/CAE</td><td>55 €/h</td></tr>
+</table>
+
+<h3>3.2 Coste de material</h3>
+
+<p>Se compone de cuatro conceptos:</p>
+
+<p><strong>a) Portamolde (estructura de acero)</strong><br/>
+Se modela como un bloque de acero estructural cuya geometría envuelve el bounding box de la pieza con márgenes laterales y un factor de altura:</p>
+
+<span class="formula">V_portamolde [mm³] = (bbox_x + 2 × m_mm) × (bbox_y + 2 × m_mm) × (bbox_z × f_altura)
+peso_portamolde [kg] = (V_portamolde / 1 000 000) × 7,85
+C_portamolde = peso_portamolde × P_kg_portamolde</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Descripción</th><th>Valor</th></tr>
+  <tr><td>m_mm</td><td>Margen lateral por lado (margen_portamolde_mm)</td><td>60 mm</td></tr>
+  <tr><td>f_altura</td><td>Factor multiplicador de altura (factor_altura_portamolde)</td><td>3,0</td></tr>
+  <tr><td>7,85</td><td>Densidad del acero estructural [kg/dm³]</td><td>fija</td></tr>
+  <tr><td>P_kg_portamolde</td><td>Precio del acero estructural de placa (precio_kg_portamolde_eur)</td><td>3,50 €/kg</td></tr>
+</table>
+
+<p><strong>b) Acero de cavidad (acero herramienta)</strong><br/>
+El volumen de acero herramienta se estima como una fracción del bounding box de la pieza, multiplicado por el número de cavidades:</p>
+
+<span class="formula">V_cavidad [cm³] = (bbox_x/10) × (bbox_y/10) × (bbox_z/10) × f_bloque × n_cavidades
+peso_cavidad [kg] = V_cavidad × densidad_acero / 1000
+C_acero_cavidad = peso_cavidad × precio_kg_acero</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Descripción</th><th>Valor</th></tr>
+  <tr><td>f_bloque</td><td>Fracción de volumen útil vs. bounding box (factor_bloque_cavidad)</td><td>0,25</td></tr>
+  <tr><td>densidad_acero</td><td>Densidad del acero herramienta seleccionado [g/cm³]</td><td>según BBDD</td></tr>
+  <tr><td>precio_kg_acero</td><td>Precio del acero herramienta [€/kg]</td><td>según BBDD</td></tr>
+</table>
+
+<p><strong>c) Componentes normalizados</strong><br/>
+Expulsores, guías, muelles, bridas, anillos centradores, etc. Se estiman como un porcentaje del coste de los aceros:</p>
+
+<span class="formula">C_componentes = (C_portamolde + C_acero_cavidad) × f_componentes_norm</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor</th></tr>
+  <tr><td>f_componentes_norm (factor_componentes_normalizados)</td><td>0,15 (15 %)</td></tr>
+</table>
+
+<p><strong>d) Canal caliente (opcional)</strong></p>
+
+<span class="formula">C_canal_caliente = n_cavidades × P_drop_canal_caliente   (si canal_caliente = verdadero)</span>
+
+<table>
+  <tr><th>Parámetro</th><th>Valor</th></tr>
+  <tr><td>P_drop_canal_caliente (precio_drop_canal_caliente_eur)</td><td>650 €/drop</td></tr>
+</table>
+
+<p><strong>Total C_material:</strong></p>
+
+<span class="formula">C_material = C_portamolde + C_acero_cavidad + C_componentes + C_canal_caliente</span>
+
+<h3>3.3 Coste de mecanizado</h3>
+
+<p>Se calculan los costes de cada uno de los seis procesos y se suman:</p>
+
+<span class="formula">C_mecanizado_subtotal =   H_fresado   × T_fresado_cnc_3ejes
+                        + H_torneado   × T_torneado_cnc
+                        + H_taladrado  × T_taladrado_profundo
+                        + H_edm_pen    × T_edm_penetracion
+                        + H_edm_hilo   × T_edm_hilo
+                        + H_rectificado × T_rectificado</span>
+
+<table>
+  <tr><th>Tarifa</th><th>Descripción</th><th>Valor orientativo</th></tr>
+  <tr><td>T_fresado_cnc_3ejes</td><td>Centro de mecanizado CNC 3 ejes</td><td>50 €/h</td></tr>
+  <tr><td>T_torneado_cnc</td><td>Torno CNC</td><td>45 €/h</td></tr>
+  <tr><td>T_taladrado_profundo</td><td>Taladrado profundo de canales de refrigeración</td><td>50 €/h</td></tr>
+  <tr><td>T_edm_penetracion</td><td>Electroerosión por penetración</td><td>57,50 €/h</td></tr>
+  <tr><td>T_edm_hilo</td><td>Electroerosión por hilo (WEDM)</td><td>55 €/h</td></tr>
+  <tr><td>T_rectificado</td><td>Rectificado de superficies de partición</td><td>50 €/h</td></tr>
+</table>
+
+<p><strong>Recargo por tolerancia dimensional</strong> (se aplica sobre C_mecanizado_subtotal):</p>
+
+<span class="formula">C_mecanizado_total = C_mecanizado_subtotal × (1 + recargo_tolerancia_pct)</span>
+
+<table>
+  <tr><th>Nivel de tolerancia</th><th>Referencia</th><th>Recargo</th></tr>
+  <tr><td>normal</td><td>IT9–IT11 / ±0,1 mm</td><td>0 %</td></tr>
+  <tr><td>fina</td><td>IT6–IT7 / ±0,025 mm</td><td>+25 %</td></tr>
+  <tr><td>muy_fina</td><td>IT4–IT5 / ±0,001 mm</td><td>+45 %</td></tr>
+</table>
+
+<h3>3.4 Coste de acabado superficial</h3>
+
+<p>C_acabado se compone de tres términos:</p>
+
+<span class="formula">C_pulido_base    = H_pulido × T_pulido_manual
+
+Recargo_SPI      = (C_material + C_mecanizado_total) × recargo_acabado_grupo
+
+C_acabado_base   = C_pulido_base + Recargo_SPI
+
+C_acabado_total  = C_acabado_base × (1 + recargo_tolerancia_pct)</span>
+
+<p class="note">El recargo SPI se aplica sobre el coste total del material más el mecanizado porque el texturizado de alta calidad implica retrabajo de toda la cavidad mecanizada.</p>
+
+<table>
+  <tr><th>Grupo SPI</th><th>Descripción</th><th>Recargo (recargo_acabado_X)</th></tr>
+  <tr><td>A</td><td>Pulido espejo (diamante)</td><td>15 %</td></tr>
+  <tr><td>B</td><td>Semi-brillo (papel de lija)</td><td>6 %</td></tr>
+  <tr><td>C</td><td>Mate industrial (piedra)</td><td>2 %</td></tr>
+  <tr><td>D</td><td>Texturizado EDM / chorro de arena</td><td>0 % (coste en subcontrata, no en recargo)</td></tr>
+</table>
+
+<table>
+  <tr><th>Tarifa</th><th>Descripción</th><th>Valor orientativo</th></tr>
+  <tr><td>T_pulido_manual</td><td>Tarifa horaria de pulido manual de cavidades</td><td>37,50 €/h</td></tr>
+</table>
+
+<h3>3.5 Coste de montaje y ajuste</h3>
+
+<span class="formula">C_montaje = H_montaje × T_montaje_ajuste</span>
+
+<table>
+  <tr><th>Tarifa</th><th>Valor orientativo</th></tr>
+  <tr><td>T_montaje_ajuste</td><td>42,50 €/h</td></tr>
+</table>
+
+<h3>3.6 Coste de pruebas de inyección (tryout)</h3>
+
+<span class="formula">C_pruebas = H_pruebas × T_prueba_inyeccion</span>
+
+<table>
+  <tr><th>Tarifa</th><th>Descripción</th><th>Valor orientativo</th></tr>
+  <tr><td>T_prueba_inyeccion</td><td>Tarifa horaria de máquina de inyección para tryout (incluye operario)</td><td>90 €/h</td></tr>
+</table>
+
+<h3>3.7 Overhead y margen comercial</h3>
+
+<span class="formula">C_subtotal      = C_diseño + C_material + C_mecanizado + C_acabado + C_montaje + C_pruebas
+overhead_eur    = C_subtotal × overhead_frac
+tras_overhead   = C_subtotal × (1 + overhead_frac)
+margen_eur      = tras_overhead × margen_frac
+C_molde_total   = tras_overhead × (1 + margen_frac)</span>
+
+<p class="note">El overhead se aplica primero sobre el subtotal y luego el margen se aplica sobre el total tras overhead. Esta jerarquía replica la práctica habitual en talleres de utillaje: el overhead es un coste interno, el margen es externo al cliente.</p>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<h2><span class="section-num">4.</span> Modo experto (horas manuales)</h2>
+
+<p>En el modo experto, el usuario introduce directamente las horas de cada proceso. El sistema valida que todos los valores sean ≥ 0 y aplica los valores omitidos como 0. A partir de esas horas, el cálculo de costes es <strong>exactamente igual</strong> al descrito en la sección 3 — la única diferencia está en el origen de los valores H_proceso.</p>
+
+<table>
+  <tr><th>Campo</th><th>Proceso</th></tr>
+  <tr><td>diseno</td><td>Diseño CAD/CAM/CAE</td></tr>
+  <tr><td>fresado</td><td>Fresado CNC 3 ejes</td></tr>
+  <tr><td>torneado</td><td>Torneado CNC</td></tr>
+  <tr><td>taladrado_refrigeracion</td><td>Taladrado profundo de canales de refrigeración</td></tr>
+  <tr><td>edm_penetracion</td><td>Electroerosión por penetración</td></tr>
+  <tr><td>edm_hilo</td><td>Electroerosión por hilo (WEDM)</td></tr>
+  <tr><td>rectificado</td><td>Rectificado superficial</td></tr>
+  <tr><td>pulido</td><td>Pulido manual de cavidades</td></tr>
+  <tr><td>montaje</td><td>Montaje y ajuste del molde</td></tr>
+  <tr><td>pruebas</td><td>Pruebas de inyección (tryout)</td></tr>
+</table>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<h2><span class="section-num">5.</span> Resumen de la fórmula completa</h2>
+
+<span class="formula">──────────────────────────────────────────────────────────────────────────
+ENTRADA: bbox (mm), complejidad, n_cavidades, n_correderas, acero, acabado SPI,
+         tolerancia, canal_caliente, overhead, margen, tarifas, factores
+──────────────────────────────────────────────────────────────────────────
+
+① V_norm = (bbox_x × bbox_y × bbox_z) / (10³ × 100)
+② fc     = complejidad / 5
+③ A_huella = (bbox_x/10) × (bbox_y/10)   [cm²]
+④ A_cav    = A_huella × 2,2 × n_cav       [cm²]
+
+HORAS (modo paramétrico):
+  H_dis   = (k_base + k_cav×n_cav + k_cor×n_cor) × fc^k_comp_exp
+  H_fres  = k_fr × V_norm^0,4 × fc × √n_cav
+  H_torn  = k_torn × V_norm^0,3
+  H_tal   = k_tal × A_huella × n_cav
+  H_edm_p = k_edm_p × fc × n_cav
+  H_edm_h = k_edm_h × fc
+  H_rect  = k_rect × A_huella
+  H_pul   = h_SPI[grupo] × A_cav
+  H_mont  = k_mont + k_mont_cav×(n_cav-1) + k_mont_cor×n_cor
+  H_pru   = k_pru + k_pru_cav×n_cav + k_pru_cor×n_cor
+
+COSTES:
+  C_dis   = H_dis × T_dis
+  C_mat   = portamolde + acero_cav + componentes + canal_caliente
+  C_mec_s = Σ(H_i × T_i)  para i ∈ {fres, torn, tal, edm_p, edm_h, rect}
+  C_mec   = C_mec_s × (1 + recargo_tol)
+  C_acab  = (H_pul×T_pul + (C_mat+C_mec)×recargo_SPI) × (1 + recargo_tol)
+  C_mont  = H_mont × T_mont
+  C_pru   = H_pru × T_pru
+
+TOTAL:
+  C_sub   = C_dis + C_mat + C_mec + C_acab + C_mont + C_pru
+  C_total = C_sub × (1 + overhead) × (1 + margen)
+──────────────────────────────────────────────────────────────────────────</span>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<h2><span class="section-num">6.</span> Notas sobre los coeficientes</h2>
+
+<ul>
+  <li>Todos los coeficientes <em>k_*</em>, los precios de acero, las tarifas y los factores de recargo se almacenan en la tabla <strong>factores_recargo</strong> (para k y factores) y <strong>tarifas_proceso</strong> (para tarifas) de la base de datos.</li>
+  <li>Los valores por defecto (seed) son orientativos para talleres de utillaje en España (2024). Deben calibrarse con datos reales de cada empresa.</li>
+  <li>Los coeficientes para el pulido (h_pulido_A/B/C_cm2) y el exponente k_comp_exp son los más sensibles: un error del 20 % en ellos produce variaciones de ~9 % en C_molde_total (véase análisis de sensibilidad, Figura 5.1).</li>
+  <li>Las densidades y precios de los aceros herramienta (P20, H13, S136, etc.) se almacenan en la tabla <strong>materiales_acero</strong> y pueden editarse sin necesidad de modificar el código.</li>
+</ul>
+
+</body>
+</html>

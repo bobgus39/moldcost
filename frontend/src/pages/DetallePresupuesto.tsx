@@ -41,12 +41,19 @@ export default function DetallePresupuesto() {
 
   return (
     <div className="flex flex-col gap-6 max-w-2xl mx-auto">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-2xl font-bold">{p.pieza_nombre}</h1>
-          <p className="text-sm text-default-500">{p.proyecto_nombre}</p>
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-center gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold break-words">{p.pieza_nombre}</h1>
+          <p className="text-sm text-default-500 break-words">{p.proyecto_nombre}</p>
         </div>
-        <Button variant="flat" onPress={() => navigate('/presupuestos')}>← Volver</Button>
+        <Button
+          variant="flat"
+          size="sm"
+          className="self-start shrink-0"
+          onPress={() => navigate('/presupuestos')}
+        >
+          ← Volver
+        </Button>
       </div>
 
       <Card>
@@ -85,7 +92,7 @@ export default function DetallePresupuesto() {
             </p>
             <Divider className="mb-3" />
             <p className="text-xs font-medium uppercase mb-2 text-default-600">Tarifas (€/h)</p>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs mb-4">
               {Object.entries(p.desglose_json.snapshot.tarifas).map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-2">
                   <span className="text-default-500 truncate">{k}</span>
@@ -94,7 +101,7 @@ export default function DetallePresupuesto() {
               ))}
             </div>
             <p className="text-xs font-medium uppercase mb-2 text-default-600">Factores</p>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
               {Object.entries(p.desglose_json.snapshot.factores).map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-2">
                   <span className="text-default-500 truncate">{k}</span>

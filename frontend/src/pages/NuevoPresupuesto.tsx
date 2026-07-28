@@ -436,7 +436,7 @@ export default function NuevoPresupuesto() {
   // ── Contenido de cada tab ─────────────────────────────────────────────────
 
   const contenidoPieza = (
-    <div className="flex flex-col gap-8 pt-2">
+    <div className="flex flex-col gap-6 sm:gap-8 pt-2">
       <Input
         label="Nombre de la pieza"
         labelPlacement="outside"
@@ -445,7 +445,7 @@ export default function NuevoPresupuesto() {
         onValueChange={set('nombre_pieza')}
         description="Opcional para calcular; requerido para guardar"
       />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
         <Input
           label="Masa de la pieza"
           labelPlacement="outside"
@@ -468,7 +468,7 @@ export default function NuevoPresupuesto() {
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-2">
         <Input
           label="Volumen de la pieza"
           labelPlacement="outside"
@@ -496,11 +496,12 @@ export default function NuevoPresupuesto() {
         <p className="text-sm font-medium text-foreground mb-2">
           Bounding box de la pieza <span className="text-danger">*</span>
         </p>
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-2 sm:gap-6">
           {(['bbox_x_mm', 'bbox_y_mm', 'bbox_z_mm'] as const).map((k, i) => (
             <Input
               key={k}
               label={['X — ancho', 'Y — fondo', 'Z — altura'][i]}
+              classNames={{ label: 'text-xs sm:text-sm whitespace-nowrap' }}
               labelPlacement="outside"
               placeholder={['150', '100', '50'][i]}
               endContent={<span className="text-default-400 text-sm shrink-0">mm</span>}
@@ -533,7 +534,7 @@ export default function NuevoPresupuesto() {
         ))}
       </Select>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
         <Select
           label="Acabado superficial SPI"
           labelPlacement="outside"
@@ -558,7 +559,7 @@ export default function NuevoPresupuesto() {
   );
 
   const contenidoMolde = (
-    <div className="flex flex-col gap-8 pt-2">
+    <div className="flex flex-col gap-6 sm:gap-8 pt-2">
       <Select
         label="Acero del molde"
         labelPlacement="outside"
@@ -579,7 +580,7 @@ export default function NuevoPresupuesto() {
         ))}
       </Select>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
         <Input
           label="Nº de cavidades"
           labelPlacement="outside"
@@ -627,7 +628,7 @@ export default function NuevoPresupuesto() {
       </Select>
 
       {form.modo_horas === 'parametrico' && (
-        <div className="rounded-xl border border-default-200 px-5 py-4">
+        <div className="rounded-xl border border-default-200 px-4 sm:px-5 py-4">
           <div className="flex items-center justify-between mb-4">
             <span className="text-sm font-medium text-foreground">Complejidad geométrica</span>
             <span className={`text-3xl font-bold tabular-nums ${
@@ -698,8 +699,8 @@ export default function NuevoPresupuesto() {
   );
 
   const contenidoProduccion = (
-    <div className="flex flex-col gap-8 pt-2">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div className="flex flex-col gap-6 sm:gap-8 pt-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
         <Input
           label="Volumen de producción (vida del molde)"
           labelPlacement="outside"
@@ -792,8 +793,8 @@ export default function NuevoPresupuesto() {
   // ── Render principal ──────────────────────────────────────────────────────
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-6">
-      <h1 className="text-2xl font-bold mb-8">Nuevo presupuesto</h1>
+    <div className="max-w-3xl mx-auto sm:px-4 py-2 sm:py-6">
+      <h1 className="text-xl sm:text-2xl font-bold mb-5 sm:mb-8">Nuevo presupuesto</h1>
 
       <form onSubmit={handleSubmit} noValidate>
         <Card className="shadow-sm">
@@ -805,11 +806,11 @@ export default function NuevoPresupuesto() {
               variant="underlined"
               classNames={{
                 base: 'w-full',
-                tabList: 'px-6 pt-4 pb-0 gap-6 border-b border-default-100',
+                tabList: 'px-3 sm:px-6 pt-3 sm:pt-4 pb-0 gap-3 sm:gap-6 border-b border-default-100 overflow-x-auto scrollbar-hide',
                 cursor: 'w-full bg-primary',
-                tab: 'max-w-fit px-0 h-11',
-                tabContent: 'group-data-[selected=true]:text-primary font-medium',
-                panel: 'px-8 py-8',
+                tab: 'max-w-fit px-0 h-11 shrink-0',
+                tabContent: 'group-data-[selected=true]:text-primary font-medium text-sm sm:text-base',
+                panel: 'px-4 py-6 sm:px-8 sm:py-8',
               }}
             >
               <Tab key="pieza"      title="1 · Pieza">      {contenidoPieza}      </Tab>
@@ -843,41 +844,46 @@ export default function NuevoPresupuesto() {
 
       {/* ── Sección de resultados ─────────────────────────────────────── */}
       {resultado && (
-        <div ref={resultRef} className="mt-10">
-          <div className="flex flex-wrap items-center gap-3 mb-5">
-            <h2 className="text-xl font-bold flex-1">Resultados del cálculo</h2>
-            <Button
-              size="sm" variant="flat" color="default"
-              onPress={() => { setResultado(null); setPresupuestoId(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            >
-              Nuevo cálculo
-            </Button>
-            {presupuestoId ? (
-              <span className="text-success text-sm font-medium">
-                Guardado #{presupuestoId} ✓
-              </span>
-            ) : (
+        <div ref={resultRef} className="mt-8 sm:mt-10">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 mb-5">
+            <h2 className="text-lg sm:text-xl font-bold sm:flex-1">Resultados del cálculo</h2>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <Button
-                size="sm" variant="flat" color="success"
-                isLoading={guardando}
-                isDisabled={guardando || exportando}
-                onPress={handleGuardar}
+                size="sm" variant="flat" color="default"
+                className="flex-1 sm:flex-none"
+                onPress={() => { setResultado(null); setPresupuestoId(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               >
-                Guardar presupuesto
+                Nuevo cálculo
               </Button>
-            )}
-            <Button
-              size="sm" color="primary"
-              isLoading={exportando}
-              isDisabled={guardando || exportando}
-              onPress={handleExportar}
-            >
-              Exportar PDF
-            </Button>
+              {presupuestoId ? (
+                <span className="text-success text-sm font-medium">
+                  Guardado #{presupuestoId} ✓
+                </span>
+              ) : (
+                <Button
+                  size="sm" variant="flat" color="success"
+                  className="flex-1 sm:flex-none"
+                  isLoading={guardando}
+                  isDisabled={guardando || exportando}
+                  onPress={handleGuardar}
+                >
+                  Guardar presupuesto
+                </Button>
+              )}
+              <Button
+                size="sm" color="primary"
+                className="flex-1 sm:flex-none"
+                isLoading={exportando}
+                isDisabled={guardando || exportando}
+                onPress={handleExportar}
+              >
+                Exportar PDF
+              </Button>
+            </div>
           </div>
 
           {/* KPI cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
             <KpiCard
               titulo="Coste total del molde"
               valor={eur(resultado.desglose_molde.c_molde_total)}
@@ -899,9 +905,9 @@ export default function NuevoPresupuesto() {
           </div>
 
           {/* Gráficos */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 mb-6">
             <Card className="border border-default-200 shadow-none">
-              <CardBody className="p-4">
+              <CardBody className="p-3 sm:p-4">
                 <p className="text-sm font-semibold mb-3">Desglose del coste del molde</p>
                 <div>
                   <GraficoDesgloseMolde desglose={resultado.desglose_molde} />
@@ -909,7 +915,7 @@ export default function NuevoPresupuesto() {
               </CardBody>
             </Card>
             <Card className="border border-default-200 shadow-none">
-              <CardBody className="p-4">
+              <CardBody className="p-3 sm:p-4">
                 <p className="text-sm font-semibold mb-3">Coste por pieza vs. volumen de producción</p>
                 <div>
                   <GraficoAmortizacion
@@ -969,7 +975,7 @@ export default function NuevoPresupuesto() {
                 </p>
                 <Divider className="mb-3" />
                 <p className="text-xs font-medium text-default-600 mb-2 uppercase">Tarifas (€/h)</p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-1 text-xs mb-4">
+                <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-1 text-xs mb-4">
                   {Object.entries(resultado.snapshot.tarifas).map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-2">
                       <span className="text-default-500 truncate">{k}</span>
@@ -978,7 +984,7 @@ export default function NuevoPresupuesto() {
                   ))}
                 </div>
                 <p className="text-xs font-medium text-default-600 mb-2 uppercase">Factores</p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-1 text-xs">
+                <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-1 text-xs">
                   {Object.entries(resultado.snapshot.factores).map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-2">
                       <span className="text-default-500 truncate">{k}</span>

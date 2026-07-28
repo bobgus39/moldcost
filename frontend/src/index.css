@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Base responsive ───────────────────────────────────────────────────────── */
+html {
+  /* Evita que iOS reescale el texto al girar el dispositivo */
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  /* Ningún desbordamiento horizontal en móvil */
+  overflow-x: hidden;
+}
+/* Nada debe forzar scroll lateral: imágenes, SVG y tablas se contienen */
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+@layer utilities {
+  /* Barras de scroll ocultas en los carruseles de pestañas */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* HeroUI v2: el base del popover es bg-transparent; forzar fondo sólido */
 [data-slot="base"][role="dialog"] {
   background-color: hsl(var(--heroui-content1)) !important;
@@ -56,4 +81,26 @@
     #e4e4e7 var(--cmp-pct),
     #e4e4e7 100%
   );
+}
+
+/* Puntero grueso (dedo): pista y pulsador más grandes para poder arrastrarlos */
+@media (pointer: coarse) {
+  .cmp-slider {
+    height: 14px;
+    touch-action: pan-y;
+  }
+  .cmp-slider::-webkit-slider-thumb {
+    width: 30px;
+    height: 30px;
+  }
+  .cmp-slider::-webkit-slider-thumb:hover {
+    transform: none; /* el hover no aplica en táctil y descoloca el arrastre */
+  }
+  .cmp-slider::-moz-range-thumb {
+    width: 30px;
+    height: 30px;
+  }
+  .cmp-slider::-moz-range-track {
+    height: 14px;
+  }
 }

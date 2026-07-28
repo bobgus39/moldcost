@@ -17,6 +17,7 @@ import {
   ejecutarSensibilidad,
 } from '../services/admin.service';
 import { listarPresupuestos } from '../services/presupuestos.service';
+import { useEsMovil } from '../hooks/useMediaQuery';
 import type {
   TarifaProceso, HistorialTarifa as HistTarifa,
   FactorRecargo, HistorialFactor as HistFactor,
@@ -330,7 +331,7 @@ function FormResina({
     <Card className="border border-primary-200 shadow-none mb-4">
       <CardBody className="flex flex-col gap-3 p-3">
         {error && <p className="text-danger text-xs">{error}</p>}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3">
           <Input label="Nombre *" labelPlacement="outside" value={f.nombre} onValueChange={set('nombre')} size="sm" isRequired />
           <Input label="Abreviatura *" labelPlacement="outside" value={f.abreviatura} onValueChange={set('abreviatura')} size="sm" isRequired />
           <Input label="Densidad (g/cm³) *" labelPlacement="outside" type="number" min={0} step={0.01} value={f.densidad_g_cm3} onValueChange={set('densidad_g_cm3')} size="sm" isRequired />
@@ -369,7 +370,7 @@ function FormAcero({
     <Card className="border border-primary-200 shadow-none mb-4">
       <CardBody className="flex flex-col gap-3 p-3">
         {error && <p className="text-danger text-xs">{error}</p>}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3">
           <Input label="Designación *" labelPlacement="outside" value={f.designacion} onValueChange={set('designacion')} size="sm" isRequired />
           <Input label="Norma" labelPlacement="outside" placeholder="ej. DIN 1.2312" value={f.norma} onValueChange={set('norma')} size="sm" />
           <Input label="Precio (€/kg) *" labelPlacement="outside" type="number" min={0} value={f.precio_kg_eur} onValueChange={set('precio_kg_eur')} size="sm" isRequired />
@@ -638,7 +639,7 @@ function TabCalibracion() {
 
           <Divider />
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-4">
             <div>
               <p className="text-xs font-medium text-default-500 mb-2 uppercase">Valores estimados por el modelo</p>
               <div className="flex flex-col gap-3">
@@ -682,35 +683,37 @@ function TabCalibracion() {
             </div>
           </CardHeader>
           <Divider />
-          <CardBody className="p-4">
-            <table className="w-full text-sm mb-4">
-              <thead>
-                <tr className="border-b-2 border-default-200">
-                  <th className="text-left py-2 pr-4 text-xs text-default-500 font-medium">Concepto</th>
-                  <th className="text-right py-2 pr-4 text-xs text-default-500 font-medium">Estimado</th>
-                  <th className="text-right py-2 pr-4 text-xs text-default-500 font-medium">Real</th>
-                  <th className="text-right py-2 text-xs text-default-500 font-medium">Error relativo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-default-100">
-                  <td className="py-2 pr-4 font-medium">Coste del molde</td>
-                  <td className="py-2 pr-4 text-right tabular-nums">{eur(eMolde)}</td>
-                  <td className="py-2 pr-4 text-right tabular-nums">{eur(rMolde)}</td>
-                  <td className={`py-2 text-right font-semibold tabular-nums ${errorColor(errMolde)}`}>
-                    {errMolde > 0 ? '+' : ''}{errMolde.toFixed(1)} %
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2 pr-4 font-medium">Coste por pieza</td>
-                  <td className="py-2 pr-4 text-right tabular-nums">{eur(ePieza)}</td>
-                  <td className="py-2 pr-4 text-right tabular-nums">{eur(rPieza)}</td>
-                  <td className={`py-2 text-right font-semibold tabular-nums ${errorColor(errPieza)}`}>
-                    {errPieza > 0 ? '+' : ''}{errPieza.toFixed(1)} %
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <CardBody className="p-3 sm:p-4">
+            <div className="overflow-x-auto -mx-1 px-1 mb-4">
+              <table className="w-full min-w-[420px] text-sm">
+                <thead>
+                  <tr className="border-b-2 border-default-200">
+                    <th className="text-left py-2 pr-4 text-xs text-default-500 font-medium">Concepto</th>
+                    <th className="text-right py-2 pr-4 text-xs text-default-500 font-medium">Estimado</th>
+                    <th className="text-right py-2 pr-4 text-xs text-default-500 font-medium">Real</th>
+                    <th className="text-right py-2 text-xs text-default-500 font-medium">Error relativo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-default-100">
+                    <td className="py-2 pr-4 font-medium">Coste del molde</td>
+                    <td className="py-2 pr-4 text-right tabular-nums">{eur(eMolde)}</td>
+                    <td className="py-2 pr-4 text-right tabular-nums">{eur(rMolde)}</td>
+                    <td className={`py-2 text-right font-semibold tabular-nums ${errorColor(errMolde)}`}>
+                      {errMolde > 0 ? '+' : ''}{errMolde.toFixed(1)} %
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-4 font-medium">Coste por pieza</td>
+                    <td className="py-2 pr-4 text-right tabular-nums">{eur(ePieza)}</td>
+                    <td className="py-2 pr-4 text-right tabular-nums">{eur(rPieza)}</td>
+                    <td className={`py-2 text-right font-semibold tabular-nums ${errorColor(errPieza)}`}>
+                      {errPieza > 0 ? '+' : ''}{errPieza.toFixed(1)} %
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <div className="flex gap-2 flex-wrap">
               <Chip size="sm" color={Math.abs(errMolde) <= 10 ? 'success' : Math.abs(errMolde) <= 25 ? 'warning' : 'danger'}>
                 Molde: {Math.abs(errMolde) <= 10 ? 'Error < 10%' : Math.abs(errMolde) <= 25 ? 'Error < 25%' : 'Error > 25%'}
@@ -733,6 +736,7 @@ function TabCalibracion() {
 // ── Tab: Sensibilidad ─────────────────────────────────────────────────────────
 
 function TabSensibilidad() {
+  const esMovil = useEsMovil();
   const [presupuestos, setPresupuestos] = useState<PresupuestoResumen[]>([]);
   const [selId, setSelId] = useState('');
   const [resultado, setResultado] = useState<ResultadoSensibilidad | null>(null);
@@ -754,9 +758,15 @@ function TabSensibilidad() {
     }
   }
 
+  // En móvil el eje Y dispone de menos ancho: recortamos la etiqueta
+  const etiqueta = (clave: string) => {
+    const l = LABELS_FACTOR[clave] ?? clave;
+    return esMovil && l.length > 22 ? `${l.slice(0, 21)}…` : l;
+  };
+
   const chartData = resultado
     ? resultado.resultados.slice(0, 16).map(r => ({
-        label: LABELS_FACTOR[r.clave] ?? r.clave,
+        label: etiqueta(r.clave),
         tipo: r.tipo,
         mas20: +r.delta_mas_pct.toFixed(2),
         menos20: +r.delta_menos_pct.toFixed(2),
@@ -770,8 +780,8 @@ function TabSensibilidad() {
         manteniendo constantes las horas de proceso. Identifica los parámetros dominantes.
       </p>
 
-      <div className="flex gap-3 items-end flex-wrap">
-        <div className="w-72">
+      <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
+        <div className="w-full sm:w-72">
           <Select
             label="Presupuesto a analizar"
             labelPlacement="outside"
@@ -791,6 +801,7 @@ function TabSensibilidad() {
         </div>
         <Button
           color="primary"
+          className="w-full sm:w-auto shrink-0"
           isLoading={cargando}
           isDisabled={!selId || cargando}
           onPress={analizar}
@@ -812,34 +823,38 @@ function TabSensibilidad() {
             </div>
           </CardHeader>
           <Divider />
-          <CardBody className="p-4">
-            <ResponsiveContainer width="100%" height={chartData.length * 34 + 50}>
+          <CardBody className="p-3 sm:p-4">
+            <ResponsiveContainer
+              width="100%"
+              height={chartData.length * (esMovil ? 42 : 34) + 60}
+            >
               <BarChart
                 layout="vertical"
                 data={chartData}
-                margin={{ top: 5, right: 50, left: 185, bottom: 5 }}
+                margin={{ top: 5, right: esMovil ? 28 : 50, left: esMovil ? 108 : 185, bottom: 5 }}
               >
                 <CartesianGrid strokeDasharray="3 3" vertical horizontal={false} />
                 <XAxis
                   type="number"
-                  tickFormatter={(v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)} %`}
+                  tick={{ fontSize: esMovil ? 9 : 12 }}
+                  tickFormatter={(v: number) => `${v > 0 ? '+' : ''}${v.toFixed(esMovil ? 0 : 1)} %`}
                 />
                 <YAxis
                   type="category"
                   dataKey="label"
-                  tick={{ fontSize: 11 }}
-                  width={180}
+                  tick={{ fontSize: esMovil ? 9 : 11 }}
+                  width={esMovil ? 104 : 180}
                 />
                 <Tooltip
-                  formatter={(v: number, name: string) => [
-                    `${v > 0 ? '+' : ''}${v.toFixed(2)} %`,
-                    name,
-                  ]}
+                  formatter={(v, name) => {
+                    const n = Number(v);
+                    return [`${n > 0 ? '+' : ''}${n.toFixed(2)} %`, name];
+                  }}
                 />
-                <Legend />
+                <Legend wrapperStyle={{ fontSize: esMovil ? 11 : 13 }} />
                 <ReferenceLine x={0} stroke="#9ca3af" strokeWidth={1.5} />
-                <Bar dataKey="mas20"   name="+20 % coef." fill="#3b82f6" radius={[0, 3, 3, 0]} barSize={11} />
-                <Bar dataKey="menos20" name="−20 % coef." fill="#f87171" radius={[3, 0, 0, 3]} barSize={11} />
+                <Bar dataKey="mas20"   name="+20 % coef." fill="#3b82f6" radius={[0, 3, 3, 0]} barSize={esMovil ? 9 : 11} />
+                <Bar dataKey="menos20" name="−20 % coef." fill="#f87171" radius={[3, 0, 0, 3]} barSize={esMovil ? 9 : 11} />
               </BarChart>
             </ResponsiveContainer>
 
@@ -889,9 +904,9 @@ export default function Administracion() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">Administración</h1>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-5 sm:mb-6">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold">Administración</h1>
           <p className="text-sm text-default-500">
             Gestión de coeficientes, materiales, calibración y análisis del modelo
           </p>
@@ -903,6 +918,7 @@ export default function Administracion() {
           variant="flat"
           color="default"
           size="sm"
+          className="self-start shrink-0"
         >
           Exportar CSV
         </Button>
@@ -915,9 +931,10 @@ export default function Administracion() {
         variant="underlined"
         classNames={{
           base: 'w-full',
-          tabList: 'border-b border-default-100',
+          tabList: 'w-full border-b border-default-100 overflow-x-auto scrollbar-hide',
+          tab: 'shrink-0',
           cursor: 'w-full bg-primary',
-          tabContent: 'group-data-[selected=true]:text-primary font-medium',
+          tabContent: 'group-data-[selected=true]:text-primary font-medium text-sm sm:text-base',
         }}
       >
         <Tab key="coeficientes" title="Coeficientes">

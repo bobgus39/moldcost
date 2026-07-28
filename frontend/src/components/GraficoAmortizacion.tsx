@@ -4,6 +4,7 @@ import {
   Legend, ResponsiveContainer, ReferenceLine,
 } from 'recharts';
 import { Input } from '@heroui/react';
+import { useEsMovil } from '../hooks/useMediaQuery';
 import type { DesgloseMolde, DesglosePieza } from '../types/presupuesto.types';
 
 const PUNTOS = [1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1_000_000];
@@ -26,6 +27,7 @@ export default function GraficoAmortizacion({
   desglosePieza: DesglosePieza;
 }) {
   const [costoAltStr, setCostoAltStr] = useState('');
+  const esMovil = useEsMovil();
 
   const cRunning = dp.c_resina + dp.c_maquina + dp.c_mano_obra;
   const cMolde = dm.c_molde_total;
@@ -43,8 +45,8 @@ export default function GraficoAmortizacion({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end gap-4">
-        <div className="w-64">
+      <div className="flex flex-wrap items-end gap-3 sm:gap-4">
+        <div className="w-full sm:w-64">
           <Input
             label="Proceso alternativo (p. ej. impresión 3D)"
             labelPlacement="outside"
@@ -71,29 +73,32 @@ export default function GraficoAmortizacion({
         )}
       </div>
 
-      <ResponsiveContainer width="100%" height={260}>
-        <LineChart data={data} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+      <ResponsiveContainer width="100%" height={esMovil ? 240 : 260}>
+        <LineChart
+          data={data}
+          margin={{ top: 5, right: esMovil ? 8 : 20, left: esMovil ? 0 : 10, bottom: 5 }}
+        >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis
             dataKey="n"
             type="number"
             scale="log"
             domain={[PUNTOS[0], PUNTOS[PUNTOS.length - 1]]}
-            ticks={PUNTOS}
+            ticks={esMovil ? [1000, 10000, 100000, 1_000_000] : PUNTOS}
             tickFormatter={xFmt}
+            tick={{ fontSize: esMovil ? 10 : 12 }}
             allowDataOverflow
           />
           <YAxis
-            tickFormatter={(v: number) => `${v.toFixed(3)} €`}
-            width={78}
+            tickFormatter={(v: number) => `${v.toFixed(esMovil ? 2 : 3)} €`}
+            tick={{ fontSize: esMovil ? 10 : 12 }}
+            width={esMovil ? 52 : 78}
           />
           <Tooltip
-            formatter={(v: number, name: string) => [eurN(v), name]}
-            labelFormatter={(n: number) =>
-              `N = ${Number(n).toLocaleString('es-ES')} piezas`
-            }
+            formatter={(v, name) => [eurN(Number(v)), name]}
+            labelFormatter={(n) => `N = ${Number(n).toLocaleString('es-ES')} piezas`}
           />
-          <Legend />
+          <Legend wrapperStyle={{ fontSize: esMovil ? 11 : 13 }} />
           <Line
             type="monotone"
             dataKey="im"
@@ -120,10 +125,12 @@ export default function GraficoAmortizacion({
               stroke="#00B74A"
               strokeDasharray="5 4"
               label={{
-                value: `Break-even: ${breakEvenN.toLocaleString('es-ES')} pzas`,
+                value: esMovil
+                  ? `BE ${breakEvenN.toLocaleString('es-ES')}`
+                  : `Break-even: ${breakEvenN.toLocaleString('es-ES')} pzas`,
                 position: 'insideTopRight',
                 fill: '#00B74A',
-                fontSize: 11,
+                fontSize: esMovil ? 9 : 11,
               }}
             />
           )}

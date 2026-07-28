@@ -13,7 +13,15 @@ import { manejadorErrores } from './middlewares/errores.middleware';
 
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+// En producción el frontend y la API comparten origen (rewrite de Vercel), así
+// que no hace falta CORS. Se mantiene configurable para poder servir la API
+// desde otro dominio sin tocar el código.
+const origenesPermitidos = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(cors({ origin: origenesPermitidos.includes('*') ? true : origenesPermitidos }));
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => {
