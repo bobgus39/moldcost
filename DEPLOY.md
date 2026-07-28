@@ -7,7 +7,7 @@ Arquitectura desplegada:
      │
      ▼
   ┌──────────────────── Vercel (un solo proyecto) ─────────────────────┐
-  │  frontend/dist  →  estáticos (React + Vite)                        │
+  │  dist/          →  estáticos (React + Vite)                        │
   │  api/index.ts   →  función serverless que envuelve el Express      │
   └────────────────────────────────────────────────────────────────────┘
      │
@@ -58,9 +58,15 @@ API comparten dominio**: no hay CORS que configurar y los enlaces directos como
 
 1. Sube el repositorio a GitHub.
 2. En Vercel: **Add New → Project** e importa el repo.
-3. **No cambies nada en la pantalla de configuración**: `vercel.json` ya fija el
-   comando de build (`npm run build --workspace=frontend`), el directorio de
-   salida (`frontend/dist`) y los rewrites.
+3. **Root Directory: déjalo en la raíz del repositorio** (vacío), no lo apuntes
+   a `frontend/`. La carpeta `api/` vive en la raíz y si acotas el Root
+   Directory, Vercel no la encontrará y no habrá backend.
+
+   El resto lo fija `vercel.json`: comando de build
+   (`npm run build --workspace=frontend`), directorio de salida (`dist`) y los
+   rewrites. En **Settings → Build & Deployment**, deja los campos *Build
+   Command* y *Output Directory* **sin override**; si el dashboard los sobrescribe
+   puede ignorar lo que diga `vercel.json`.
 4. Añade las variables de entorno (**Settings → Environment Variables**), en los
    tres entornos (Production, Preview, Development):
 

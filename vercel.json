@@ -3,7 +3,7 @@
   "framework": null,
   "installCommand": "npm install --include=dev",
   "buildCommand": "npm run build --workspace=frontend",
-  "outputDirectory": "frontend/dist",
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/(.*)", "destination": "/index.html" }
